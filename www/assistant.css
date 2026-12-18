@@ -1,0 +1,82 @@
+/* Zoward assistant widget. Uses the shared tokens from site.css. */
+.zw-assist{position:fixed;right:20px;bottom:20px;z-index:900;font-family:var(--font-head);}
+.zw-assist-launch{width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--navy);color:#fff;box-shadow:0 6px 24px rgba(22,16,73,.32);
+  display:flex;align-items:center;justify-content:center;transition:transform .18s,background .18s;}
+.zw-assist-launch:hover{background:var(--navy-dark);transform:translateY(-2px);}
+.zw-assist-launch svg{width:26px;height:26px;}
+.zw-assist.is-open .zw-assist-launch{background:var(--gold);color:var(--navy-dark);}
+
+/* The panel is a <section>, and the site gives every section large vertical
+   padding. Without this reset that padding pushed the header 115px down the
+   panel and squeezed the message log. */
+.zw-assist-panel{padding:0;margin:0;}
+/* display:flex below beats the browser's own [hidden]{display:none}, so the
+   panel has to be hidden explicitly or it shows on every page load. */
+.zw-assist-panel[hidden]{display:none;}
+.zw-assist-panel{position:absolute;right:0;bottom:70px;width:364px;max-width:calc(100vw - 32px);
+  max-height:min(560px,calc(100vh - 120px));background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 18px 50px rgba(22,16,73,.22);display:flex;flex-direction:column;
+  overflow:hidden;}
+.zw-assist-head{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 14px;
+  background:var(--navy);color:#fff;}
+.zw-assist-title{margin:0;font-weight:700;font-size:15px;}
+.zw-assist-sub{margin:3px 0 0;font-size:12px;color:#CDC8EA;line-height:1.4;}
+.zw-assist-x{margin-left:auto;flex:none;width:30px;height:30px;border:none;border-radius:8px;
+  background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.zw-assist-x:hover{background:rgba(255,255,255,.26);}
+.zw-assist-x svg{width:16px;height:16px;}
+
+.zw-assist-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;
+  background:var(--cream);}
+.zw-msg{display:flex;}
+.zw-msg--user{justify-content:flex-end;}
+.zw-bubble{max-width:86%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.55;}
+.zw-msg--bot .zw-bubble{background:#fff;border:1px solid var(--line);color:var(--navy-dark);
+  border-bottom-left-radius:5px;}
+.zw-msg--user .zw-bubble{background:var(--navy);color:#fff;border-bottom-right-radius:5px;}
+.zw-bubble p{margin:0;}
+.zw-bubble p + p{margin-top:9px;}
+.zw-links{display:flex;flex-wrap:wrap;gap:8px;}
+.zw-links a{display:inline-block;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;
+  background:var(--cream);border:1px solid var(--line);color:var(--navy);text-decoration:none;}
+.zw-links a:hover{background:var(--gold-light);border-color:var(--gold);}
+.zw-thinking{color:var(--gray);font-style:italic;}
+
+.zw-suggest{display:flex;flex-wrap:wrap;gap:8px;}
+.zw-chip{font-family:var(--font-head);font-size:12.5px;font-weight:600;padding:8px 12px;
+  border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;}
+.zw-chip:hover{border-color:var(--gold);background:var(--gold-light);}
+
+.zw-lead{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;}
+.zw-lead p{margin:0 0 10px;font-size:13px;color:var(--navy-dark);line-height:1.5;}
+.zw-lead input{width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:8px;font-size:14px;
+  font-family:var(--font-head);border:1px solid var(--line);border-radius:9px;color:var(--navy-dark);}
+.zw-lead input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+.zw-lead-err{color:#A4303F;font-size:12.5px;margin:0 0 8px;}
+.zw-lead-send{width:100%;padding:11px;border:none;border-radius:9px;background:var(--navy);color:#fff;
+  font-family:var(--font-head);font-weight:700;font-size:13.5px;cursor:pointer;}
+.zw-lead-send:hover{background:var(--navy-dark);}
+
+.zw-assist-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff;}
+.zw-assist-form input{flex:1;min-width:0;padding:11px 13px;font-size:14px;font-family:var(--font-head);
+  border:1px solid var(--line);border-radius:10px;color:var(--navy-dark);}
+.zw-assist-form input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+.zw-assist-form button{flex:none;width:44px;border:none;border-radius:10px;background:var(--navy);
+  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.zw-assist-form button:hover{background:var(--navy-dark);}
+.zw-assist-form button svg{width:18px;height:18px;}
+.zw-assist-note{margin:0;padding:0 12px 12px;background:#fff;font-size:11px;color:var(--gray);
+  line-height:1.45;text-align:center;}
+
+.zw-assist-sronly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
+
+@media (max-width:520px){
+  .zw-assist{right:14px;bottom:14px;}
+  .zw-assist-panel{width:calc(100vw - 28px);max-height:calc(100vh - 100px);}
+}
+@media (prefers-reduced-motion:reduce){
+  .zw-assist-launch{transition:none;}
+  .zw-assist-launch:hover{transform:none;}
+}

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Partners — Zoward</title>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="images/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="images/favicon.ico" sizes="48x48">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#241C6F">
+<!-- profile-doc meta -->
+<meta name="description" content="The organizations working with Zoward to make demonstrated impact visible, credible, and connected across sectors.">
+<link rel="canonical" href="https://zoward.org/partners.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zoward">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Our Partners — Zoward">
+<meta property="og:description" content="The organizations working with Zoward to make demonstrated impact visible, credible, and connected across sectors.">
+<meta property="og:url" content="https://zoward.org/partners.html">
+<meta property="og:image" content="https://zoward.org/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Partnership Opportunities — Zoward">
+<meta name="twitter:description" content="The organizations working with Zoward to make demonstrated impact visible, credible, and connected across sectors.">
+<meta name="twitter:image" content="https://zoward.org/images/og-card.jpg">
+<!-- /profile-doc meta -->
+<!-- The two faces used above the fold: body text and headings. Preloaded so they
+     are fetched with the stylesheet rather than after it, which removes the
+     flash of fallback type on a slow connection. -->
+<link rel="preload" href="fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts.css" rel="stylesheet">
+<link href="site.css" rel="stylesheet">
+<link href="assistant.css" rel="stylesheet">
+<style>
+      *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:90px;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.7;
+    transition:background .3s ease, color .3s ease;
+  }
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.005em;color:var(--navy);line-height:1.1;margin:0;}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow--dark{color:var(--navy);opacity:.68;}
+  .eyebrow::before{content:'';width:22px;height:1px;background:currentColor;display:inline-block;}
+  section{padding:110px 0;}
+  .section-tight{padding:56px 0;}
+  /* Shared backdrop on the page heroes: one motion signature across the site.
+     The clip is pale, so it is cooled onto Zoward's indigo rather than inverted. */
+  
+  .navy-bg{background:var(--navy);color:#fff;}
+  .navy-bg h1,.navy-bg h2,.navy-bg h3{color:#fff;}
+  .cream-bg{background:var(--cream);}
+  .section-head{max-width:640px;margin:0 0 56px;}
+  .section-head.centered{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px;}
+  .section-head p{color:var(--gray);font-size:17px;}
+  .navy-bg .section-head p{color:#C7C2E6;}
+
+  /* nav */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--header-bg);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:20px;}
+  .logo{font-family:var(--font-head);font-weight:800;font-size:21px;letter-spacing:.02em;color:var(--navy);display:flex;align-items:center;gap:10px;flex-shrink:0;min-height:44px;}
+  .logo .mark{width:30px;height:30px;flex-shrink:0;}
+  .logo-img{height:34px;width:auto;}
+
+  /* segmented pill nav */
+  .pill-nav{
+    display:flex;align-items:center;gap:2px;
+    background:var(--surface);border-radius:30px;padding:6px;
+    box-shadow:0 6px 18px rgba(22,16,73,.08);
+    border:1px solid var(--line);
+  }
+  .pill-nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0;}
+  .pill-nav a{
+    display:flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;
+    color:var(--gray);padding:10px 18px;border-radius:24px;
+    transition:background .2s ease, color .2s ease;
+    min-height:44px;box-sizing:border-box;
+  }
+  .pill-nav a:hover{color:var(--navy);}
+  .pill-nav a.active{background:var(--gold-light);color:var(--navy);}
+  /* keep six items on one line on mid-size screens */
+  @media (max-width:1100px){.pill-nav a{padding:10px 12px;font-size:12.5px;min-height:44px;display:flex;align-items:center;}}
+  /* Programs sub nav (dropdown) */
+  .pill-nav li.has-sub{position:relative;}
+  .pill-nav .has-sub > a{display:flex;align-items:center;gap:6px;}
+  .pill-nav .sub-chev{flex-shrink:0;transition:transform .2s ease;}
+  .pill-nav .has-sub:hover .sub-chev,.pill-nav .has-sub:focus-within .sub-chev{transform:rotate(180deg);}
+  .pill-nav .sub-nav{
+    position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);
+    min-width:230px;flex-direction:column;gap:2px;margin:0;padding:8px;list-style:none;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 18px 40px rgba(22,16,73,.14);
+    opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:120;
+  }
+  .pill-nav .sub-nav::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px;}
+  .pill-nav .has-sub:hover .sub-nav,.pill-nav .has-sub:focus-within .sub-nav{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+  .pill-nav .sub-nav a{display:block;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .pill-nav .sub-nav a:hover{background:var(--cream);color:var(--navy);}
+  @media (max-width:880px){
+    .pill-nav .sub-nav{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;min-width:0;padding:2px 0 0 14px;background:transparent;}
+    .pill-nav .sub-nav::before{display:none;}
+    .pill-nav .sub-chev{display:none;}
+  }
+
+
+  .nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+
+  .nav-cta{
+    font-family:var(--font-head);font-weight:700;font-size:13px;
+    background:var(--navy);color:#fff;padding:11px 24px;border-radius:2px;
+    text-transform:uppercase;letter-spacing:.04em;flex-shrink:0;
+    transition:background .25s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  .nav-cta:hover{background:var(--navy-dark);transform:translateY(-1px);box-shadow:0 8px 18px -6px rgba(36,28,111,.4);}
+  /* 44x44 so the only control that opens the mobile menu meets the
+     minimum touch target; the glyph itself stays 22px. */
+  .burger{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--navy);
+    width:44px;height:44px;padding:0;align-items:center;justify-content:center;}
+
+  @media (max-width:880px){
+    .pill-nav{display:none;}
+    .nav-cta{display:none;}
+    .burger{display:flex;}
+
+    /* Mobile menu: a sheet pinned under the header that scrolls on its own.
+       The old version was absolutely positioned inside the header, so it grew
+       past the screen and everything below "Other Programs" was unreachable. */
+    /* backdrop-filter on <header> makes it the containing block for fixed children,
+       which collapsed this sheet to the header's own height. Dropping the blur while
+       the menu is open lets the sheet size against the viewport instead. */
+    header.nav-open{
+      backdrop-filter:none;-webkit-backdrop-filter:none;
+      background:var(--surface);
+    }
+    header.nav-open .pill-nav{
+      display:block;position:fixed;
+      top:var(--header-h,77px);left:0;right:0;bottom:0;
+      background:var(--surface);
+      border:0;border-radius:0;box-shadow:0 12px 24px rgba(22,16,73,.1);
+      padding:10px 0 40px;margin:0;
+      overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+      z-index:99;
+    }
+    header.nav-open .pill-nav > ul{flex-direction:column;gap:0;padding:0 16px;width:100%;}
+    header.nav-open .pill-nav li{width:100%;}
+    header.nav-open .pill-nav a{
+      display:flex;align-items:center;width:100%;box-sizing:border-box;
+      padding:13px 14px;border-radius:8px;
+      font-size:15px;font-weight:700;color:var(--navy);min-height:48px;
+    }
+    header.nav-open .pill-nav a:hover{background:var(--cream);}
+    /* a full-width gold slab for the current page was overpowering; a rule reads calmer */
+    header.nav-open .pill-nav a.active{
+      background:transparent;color:var(--navy);
+      box-shadow:inset 3px 0 0 var(--gold);border-radius:0 8px 8px 0;
+    }
+    header.nav-open .pill-nav .sub-chev{display:none;}
+    /* sub-items sit open and indented instead of behaving like a hover dropdown */
+    header.nav-open .pill-nav .sub-nav{
+      position:static;transform:none;opacity:1;visibility:visible;display:block;
+      min-width:0;margin:2px 0 8px 22px;padding:0 0 0 12px;
+      background:transparent;border:0;border-left:1px solid var(--line);
+      border-radius:0;box-shadow:none;
+    }
+    header.nav-open .pill-nav .sub-nav a{
+      font-size:14px;font-weight:500;color:var(--ink);
+      padding:11px 12px;min-height:44px;white-space:normal;
+    }
+    body.nav-open{overflow:hidden;}
+  }
+
+
+  /* hero */
+  .hero{
+    background:radial-gradient(ellipse at top left, #2D2480 0%, var(--navy-dark) 60%);
+    color:#fff;position:relative;overflow:hidden;
+    padding:150px 0 120px;text-align:center;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(201,168,76,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,.06) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at center, black 0%, transparent 75%);
+  }
+  .hero-inner{position:relative;z-index:1;}
+  #hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+
+  /* 3D tilt-ready surfaces */
+  .tilt{
+    transform-style:preserve-3d;
+    perspective:800px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+    will-change:transform;
+  }
+  .event-cell.tilt:hover, .blog-card.tilt:hover{
+    box-shadow:0 22px 40px -12px rgba(36,28,111,.28);
+    z-index:2;
+  }
+  .registry-row.tilt{transition:transform .3s ease, background .2s ease;}
+  .hero .eyebrow{justify-content:center;color:var(--gold-light);}
+  .hero .eyebrow::before,.hero .eyebrow::after{content:'';width:22px;height:1px;background:currentColor;}
+  .hero h1{
+    font-size:clamp(34px,6vw,62px);max-width:880px;margin:0 auto 26px;
+    letter-spacing:-.01em;
+  }
+  .hero p.sub{max-width:600px;margin:0 auto 42px;font-size:18px;color:#CDC8EA;}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-head);font-weight:700;font-size:14px;
+    padding:16px 34px;border-radius:2px;letter-spacing:.03em;
+    border:1.5px solid transparent;cursor:pointer;transition:all .2s ease;
+    display:inline-block;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy-dark);}
+  .btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);}
+  .btn-outline{border-color:rgba(255,255,255,.4);color:#fff;}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+  .btn-outline-navy{border-color:var(--navy);color:var(--navy);}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff;}
+  .btn-gold{background:var(--gold);color:var(--navy-dark);}
+  .btn-gold:hover{background:var(--gold-light);}
+  .text-center{text-align:center;}
+
+  /* seal signature element */
+  .seal{
+    width:150px;height:150px;margin:0 auto 34px;position:relative;
+  }
+  .seal svg{width:100%;height:100%;}
+  .seal-logo{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:56%;height:auto;
+  }
+  .seal-ring{animation:spin 40s linear infinite;transform-origin:center;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.seal-ring{animation:none;}}
+
+  /* problem statement */
+  .problem-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:start;}
+  .problem-copy p{font-size:18px;color:var(--gray);margin-bottom:20px;}
+  .problem-copy strong{color:var(--navy);}
+  @media (max-width:860px){.problem-wrap{grid-template-columns:1fr;gap:24px;}}
+
+  /* registry grid (focus areas / events) */
+  .registry{border-top:1px solid var(--line);}
+  .registry-row{
+    display:grid;grid-template-columns:60px 1fr 1.4fr;gap:32px;
+    padding:34px 0;border-bottom:1px solid var(--line);align-items:center;
+  }
+  .registry-row:hover{background:var(--cream);}
+  .registry-num{font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--navy);letter-spacing:.05em;}
+  .registry-title h3{font-size:20px;}
+  .registry-desc p{color:var(--gray);font-size:15px;}
+  @media (max-width:760px){
+    .registry-row{grid-template-columns:1fr;gap:8px;padding:24px 0;}
+  }
+
+  /* vision / mission */
+  .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .vm-card{border-left:2px solid var(--gold);padding-left:28px;}
+  .vm-card h3{font-size:22px;margin-bottom:14px;}
+  .vm-card p{color:var(--gray);font-size:16px;}
+  @media (max-width:760px){.vm-grid{grid-template-columns:1fr;gap:36px;}}
+
+  /* event type cards (platform events) */
+  .event-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .event-cell{background:#fff;padding:38px 28px;}
+  .event-cell .registry-num{display:block;margin-bottom:16px;}
+  .event-cell h3{font-size:19px;margin-bottom:10px;}
+  .event-cell p{color:var(--gray);font-size:14px;}
+  @media (max-width:900px){.event-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.event-grid{grid-template-columns:1fr;}}
+
+
+  /* founders / leadership - "Meet Our Team" cards */
+  .team-heading{text-align:center;margin-bottom:56px;}
+  .team-heading h1{font-size:clamp(30px,4.5vw,46px);}
+  .team-heading h1 .accent{color:var(--gold);}
+  .team-heading .rule{width:56px;height:3px;background:var(--gold);margin:16px auto 20px;border-radius:2px;}
+  .team-heading p{max-width:560px;margin:0 auto;color:#CDC8EA;}
+
+  .founder-grid{
+    display:grid;grid-template-columns:repeat(4, 1fr);gap:28px;
+  }
+  @media (max-width:980px){.founder-grid{grid-template-columns:repeat(2, 1fr);}}
+  @media (max-width:560px){.founder-grid{grid-template-columns:1fr;}}
+
+  .founder-card{
+    position:relative;background:#fff;border-radius:12px;
+    padding:28px 22px 26px;text-align:center;
+    box-shadow:0 8px 22px rgba(22,16,73,.08);
+    border:1px solid var(--line);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    overflow:hidden;
+  }
+  .founder-card-bar{
+    position:absolute;top:0;left:0;right:0;height:5px;
+    background:var(--gold);transform:scaleX(0);transform-origin:left;
+    transition:transform .3s ease;
+  }
+  .founder-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 36px rgba(201,168,76,.28);
+    border-color:var(--gold-light);
+  }
+  .founder-card:hover .founder-card-bar{transform:scaleX(1);}
+  .founder-photo{
+    width:110px;height:110px;border-radius:50%;overflow:hidden;
+    margin:8px auto 20px;background:linear-gradient(150deg, var(--navy) 0%, var(--navy-dark) 100%);
+    display:flex;align-items:center;justify-content:center;
+    transition:box-shadow .3s ease;
+  }
+  .founder-card:hover .founder-photo{box-shadow:0 0 0 4px var(--gold-light);}
+  .founder-photo img{width:100%;height:100%;object-fit:cover;}
+  .founder-photo .initials{
+    color:var(--gold-light);font-family:var(--font-head);font-weight:700;font-size:26px;
+  }
+  .founder-name{
+    font-family:var(--font-head);font-weight:800;font-size:16px;
+    color:var(--gold);margin-bottom:6px;transition:color .3s ease;
+  }
+  .founder-title{
+    font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;
+  }
+  .founder-blurb{
+    font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:18px;
+  }
+  .founder-social-row{display:flex;justify-content:center;gap:10px;}
+  .founder-social-btn{
+    width:30px;height:30px;border-radius:50%;background:var(--cream);
+    display:flex;align-items:center;justify-content:center;color:var(--navy);
+    transition:background .2s ease, color .2s ease;
+  }
+  .founder-card:hover .founder-social-btn{background:var(--gold);color:#fff;}
+  .founder-social-btn svg{width:14px;height:14px;}
+  .founder-zoneclic-icon{
+    display:inline-block;width:14px;height:14px;background-color:currentColor;
+    -webkit-mask-image:url('data:image/png;base64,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');
+    -webkit-mask-size:contain;mask-size:contain;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:center;mask-position:center;
+  }
+
+
+  /* ecosystem tags */
+  .tag-row{display:flex;flex-wrap:wrap;gap:14px;}
+  .tag{
+    border:1px solid var(--line);padding:14px 24px;font-size:14px;font-weight:600;
+    border-radius:2px;background:#fff;
+  }
+
+  /* quote */
+  .quote-section{background:var(--navy-dark);color:#fff;text-align:center;padding:130px 24px;position:relative;}
+  .quote-section .gold-rule{width:50px;height:2px;background:var(--gold);margin:0 auto 36px;}
+  .quote-section blockquote{
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(18px,2.4vw,27px);max-width:920px;margin:0 auto;line-height:1.35;
+  }
+  .quote-title{font-family:var(--font-body);font-weight:700;font-size:15px;color:var(--gold-light);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;}
+
+  /* blog */
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .blog-card{border:1px solid var(--line);}
+  .blog-thumb{height:170px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);position:relative;overflow:hidden;}
+  .blog-thumb::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.15) 1px, transparent 1px),linear-gradient(90deg, rgba(201,168,76,.15) 1px, transparent 1px);background-size:24px 24px;}
+  .blog-body{padding:26px;}
+  .blog-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin-bottom:10px;display:block;}
+  .blog-body h3{font-size:17px;margin-bottom:10px;}
+  .blog-body p{font-size:14px;color:var(--gray);}
+  @media (max-width:900px){.blog-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.blog-grid{grid-template-columns:1fr;}}
+
+  /* partnership cta */
+  .cta-band{background:var(--gold);color:var(--navy-dark);text-align:center;padding:90px 24px;}
+  .cta-band h2{color:var(--navy-dark);font-size:clamp(26px,3.4vw,38px);margin-bottom:16px;}
+  .cta-band p{max-width:560px;margin:0 auto 34px;font-size:16px;opacity:.85;}
+  .cta-band .btn-outline-navy{border-color:var(--navy-dark);color:var(--navy-dark);}
+  .cta-band .btn-outline-navy:hover{background:var(--navy-dark);color:var(--gold);}
+
+  /* footer */
+  footer{background:var(--navy-dark);color:#B6B2D6;padding:70px 0 30px;font-size:14px;}
+  .footer-motto{font-family:var(--font-head);color:var(--gold);font-size:15px;letter-spacing:.04em;margin-bottom:40px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:50px;}
+  .footer-grid h4{color:#fff;font-family:var(--font-body);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;}
+  .footer-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;}
+  .footer-grid li a{display:inline-block;padding:6px 0;}
+  .footer-grid a:hover{color:var(--gold-light);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#9893BE;}
+  .footer-bottom a{display:inline-block;padding:4px 0;}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  /* The reveal starts hidden, so anything that stops the observer running --
+     reduced motion, a blocked or failed script -- would leave the page blank.
+     Both fallbacks below show the content instead. */
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+<style>
+  .pp-section{padding:72px 0;}
+  .partners-empty{text-align:center;max-width:560px;margin:0 auto;color:var(--gray);}
+  .partners-empty a{color:var(--navy);}
+  .hex-grid{display:flex;flex-direction:column;align-items:center;}
+  .hex-row{display:flex;justify-content:center;gap:11px;margin-bottom:-29px;}
+  .hex-row:last-child{margin-bottom:0;}
+  .hex{width:132px;height:152px;flex:0 0 auto;display:block;border-radius:6px;text-decoration:none;}
+  a.hex:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+  .hex-face{
+    width:100%;height:100%;
+    -webkit-clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:#FFFFFF;
+    display:flex;align-items:center;justify-content:center;
+    padding:28px 19px;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .hex-face img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+  .hex-initials{font-family:var(--font-head);font-weight:700;font-size:19px;color:var(--navy);letter-spacing:.04em;}
+  a.hex:hover .hex-face,a.hex:focus-visible .hex-face{transform:scale(1.05);}
+  .hex-ghost .hex-face{background:var(--hex-ghost);}
+  @media(max-width:860px){
+    .hex{width:96px;height:111px;}
+    .hex-face{padding:20px 13px;}
+    .hex-row{margin-bottom:-20px;gap:8px;}
+  }
+  @media(max-width:520px){
+    .hex{width:84px;height:97px;}
+    .hex-face{padding:17px 11px;}
+    .hex-row{margin-bottom:-18px;gap:7px;}
+    .hex-initials{font-size:16px;}
+  }
+  .pp-num{font-family:var(--font-head);font-weight:800;color:var(--navy);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;display:block;}
+  .pp-section h2{font-size:clamp(22px,2.8vw,30px);margin-bottom:14px;}
+  .pp-intro{color:var(--gray);font-size:16px;max-width:680px;margin-bottom:36px;}
+  .pp-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:900px){.pp-grid-3{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.pp-grid-3{grid-template-columns:1fr;}}
+  .pp-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
+  .pp-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(22,16,73,.1);border-color:var(--gold-light);}
+  .pp-card h4{font-size:16px;color:var(--navy);margin-bottom:8px;}
+  .pp-card p{font-size:13px;color:var(--gray);margin:0;}
+  .pp-card .pp-card-num{font-family:var(--font-head);font-weight:700;font-size:12px;color:var(--navy);letter-spacing:.06em;display:block;margin-bottom:12px;}
+  .pp-group{font-size:13px;font-family:var(--font-head);font-weight:700;color:var(--navy);letter-spacing:.08em;text-transform:uppercase;margin:44px 0 16px;}
+  .pp-connect{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media (max-width:760px){.pp-connect{grid-template-columns:1fr;gap:24px;}}
+  .pp-connect-item{border-left:2px solid var(--gold);padding-left:20px;}
+  .pp-connect-item h4{font-size:16px;margin-bottom:8px;}
+  .pp-connect-item p{font-size:14px;color:var(--gray);margin:0;}
+  .pp-bridge{text-align:center;max-width:720px;margin:0 auto;}
+  .pp-bridge .pp-line{font-family:var(--font-head);font-weight:700;font-size:clamp(20px,2.8vw,28px);color:var(--navy);line-height:1.35;}
+  .pp-bridge .pp-line span{color:var(--navy);}
+  .pp-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px;}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header>
+  <div class="container nav-row">
+    <a href="index.html" class="logo">
+      <img src="images/zoward-logo.png" alt="Zoward" class="logo-img" width="314" height="122">
+    </a>
+
+    <nav class="pill-nav">
+      <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li class="has-sub">
+          <a href="index.html#about" class="nav-link" aria-haspopup="true">About<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="index.html#about">About ZOWARD</a></li>
+            <li><a href="index.html#vision-mission">Vision &amp; Mission</a></li>
+            <li><a href="index.html#what-we-do">What We Do</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="index.html#principle" class="nav-link" aria-haspopup="true">Recognition<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="index.html#principle">Recognition Overview</a></li>
+            <li><a href="index.html#recognition-categories">Recognition Categories</a></li>
+            <li><a href="guidelines.html">Evaluation Criteria &amp; Process</a></li>
+            <li><a href="registration.html">Nominate / Apply</a></li>
+            <li><a href="recipients.html">Award Recipients</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="index.html#programs" class="nav-link" aria-haspopup="true">Programs<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="index.html#conferences-summits">Conferences &amp; Summits</a></li>
+            <li><a href="index.html#award-ceremonies">Award Ceremonies</a></li>
+            <li><a href="index.html#other-programs">Other Programs</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="index.html#ecosystem" class="nav-link active" aria-haspopup="true">Ecosystem<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="ecosystem.html?kind=innovator">Innovators</a></li>
+            <li><a href="ecosystem.html?kind=institution">Institutions</a></li>
+            <li><a href="ecosystem.html?kind=investor">Investors</a></li>
+            <li><a href="partnerships.html">Partnership Opportunities</a></li>
+            <li><a href="partners.html">Our Partners</a></li>
+          </ul>
+        </li>
+        <li><a href="news.html" class="nav-link">News &amp; Updates</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" data-active="en"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
+      <button class="burger">☰</button>
+    </div>
+  </div>
+</header>
+
+<section id="main-content" class="navy-bg section-tight text-center has-video has-video--dark" style="padding:90px 24px 70px;">
+  <video class="section-video" id="cta-video" poster="images/closing-bg.jpg"
+         muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source src="media/closing-bg.mp4" type="video/mp4">
+  </video>
+  <div class="section-video-scrim" aria-hidden="true"></div>
+  <img src="images/emblem-partnerships.svg" alt="" style="width:64px;height:64px;display:block;margin:0 auto 18px;" width="72" height="72">
+  <p class="eyebrow" style="justify-content:center;">Ecosystem &middot; Our Partners</p>
+  <h1 style="font-size:clamp(30px,4.5vw,46px);">Our Partners</h1>
+  <p style="max-width:640px;margin:16px auto 0;color:#CDC8EA;">The organizations working with Zoward to make demonstrated impact visible, credible, and connected.</p>
+</section>
+
+<section class="pp-section cream-bg" id="our-partners">
+  <div class="container">
+    <div class="hex-grid" id="partner-grid"></div>
+    <p class="partners-empty" id="partner-empty" hidden>Partner organizations will be listed here as they join.</p>
+  </div>
+</section>
+
+<section class="pp-section">
+  <div class="container">
+    <div class="pp-bridge">
+      <span class="pp-num" style="text-align:center;">Work with Zoward</span>
+      <p class="pp-line">Recognition is not the destination. <span>Recognition is the bridge.</span></p>
+      <div class="pp-actions">
+        <a href="partnerships.html" class="btn btn-gold">Explore Partnership Opportunities</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p class="footer-motto">Excellence is the Standard. Impact is the Proof.</p>
+    <div class="footer-grid">
+      <div>
+        <img src="images/zoward-logo-light.png" alt="Zoward" style="height:32px;width:auto;margin-bottom:14px;" width="254" height="155" loading="lazy">
+        <p style="max-width:260px;">Cross-Sector Impact Recognition Platform</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul id="footer-explore">
+          <li><a href="founders.html">Meet the Team</a></li>
+          <li><a href="partners.html">Our Partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get Involved</h4>
+        <ul id="footer-involved">
+          <li><a href="partnerships.html">Become a Sponsor</a></li>
+          <li><a href="partnerships.html">Become a Partner</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <ul id="footer-social">
+          <li data-social-fallback><a href="#">LinkedIn</a></li>
+          <li data-social-fallback><a href="#">Instagram</a></li>
+          <li><a href="mailto:info@zoward.org">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Zoward. All rights reserved.</span>
+      <span id="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+// ---- 3D tilt on hover for cards/rows ----
+  (function(){
+    var tiltEls = document.querySelectorAll('.tilt');
+    tiltEls.forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var rect = el.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        var rotX = (py * -6).toFixed(2);
+        var rotY = (px * 6).toFixed(2);
+        el.style.transform = 'perspective(800px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-2px)';
+      });
+      el.addEventListener('mouseleave', function(){
+        el.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+  })();
+
+
+  // mobile burger just toggles nav visibility inline for preview purposes
+  (function(){
+    var vids = document.querySelectorAll('.section-video');
+    if(!vids.length || !('IntersectionObserver' in window)) return;
+
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq && mq.matches) return;                      // the poster stands in
+
+    var c = navigator.connection;
+    if(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var el = e.target;
+        if(e.isIntersecting){
+          if(el.preload !== 'auto'){ el.preload = 'auto'; el.load(); }
+          var p = el.play();
+          if(p && p.catch) p.catch(function(){});
+        } else {
+          el.pause();
+        }
+      });
+    }, { rootMargin: '200px' });
+    Array.prototype.forEach.call(vids, function(el){ io.observe(el); });
+  })();
+
+  (function(){
+    var burger = document.querySelector('.burger');
+    var header = document.querySelector('header');
+    var nav    = header && header.querySelector('.pill-nav');
+    if(!burger || !nav) return;
+
+    if(!nav.id) nav.id = 'primary-nav';
+    burger.setAttribute('aria-controls', nav.id);
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+
+    function measure(){
+      header.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+    function openNav(){
+      measure();
+      header.classList.add('nav-open');
+      document.body.classList.add('nav-open');
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Close menu');
+    }
+    function closeNav(){
+      header.classList.remove('nav-open');
+      document.body.classList.remove('nav-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Open menu');
+    }
+
+    burger.addEventListener('click', function(){
+      header.classList.contains('nav-open') ? closeNav() : openNav();
+    });
+    // tapping any destination closes the sheet, including a same-page anchor
+    nav.addEventListener('click', function(e){ if(e.target.closest('a')) closeNav(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 880) closeNav();
+      else if(header.classList.contains('nav-open')) measure();
+    });
+  })();
+
+  // scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  els.forEach(function(el){ obs.observe(el); });
+
+
+</script>
+
+
+<script src="site-config.js"></script>
+<script src="zoward-api.js"></script>
+<script src="partners-data.js"></script>
+<script>
+(function(){
+  var section = document.getElementById('our-partners');
+  var grid = document.getElementById('partner-grid');
+  if(!section || !grid) return;
+
+  var emptyMsg = document.getElementById('partner-empty');
+  var partners = [];
+  var lastPerRow = 0;
+
+  function perRowMax(){
+    var w = window.innerWidth;
+    if(w <= 520) return 3;
+    if(w <= 860) return 4;
+    return 5;
+  }
+
+  function makeHex(partner){
+    var face = document.createElement('span');
+    face.className = 'hex-face';
+
+    if(partner && partner.logo){
+      var img = document.createElement('img');
+      img.src = partner.logo;
+      img.alt = partner.name || 'Partner';
+      img.loading = 'lazy';
+      img.onerror = function(){
+        face.innerHTML = '';
+        var fb = document.createElement('span');
+        fb.className = 'hex-initials';
+        fb.textContent = zowardPartnerInitials(partner.name);
+        face.appendChild(fb);
+      };
+      face.appendChild(img);
+    } else if(partner){
+      var ini = document.createElement('span');
+      ini.className = 'hex-initials';
+      ini.textContent = zowardPartnerInitials(partner.name);
+      face.appendChild(ini);
+    }
+
+    var cell;
+    if(partner && partner.url){
+      cell = document.createElement('a');
+      cell.href = partner.url;
+      cell.target = '_blank';
+      cell.rel = 'noopener noreferrer';
+      cell.setAttribute('aria-label', (partner.name || 'Partner') + ' (opens in a new tab)');
+    } else {
+      cell = document.createElement('span');
+      if(partner) cell.setAttribute('aria-label', partner.name || 'Partner');
+    }
+    cell.className = partner ? 'hex' : 'hex hex-ghost';
+    if(!partner) cell.setAttribute('aria-hidden', 'true');
+    if(partner && partner.name) cell.title = partner.name;
+    cell.appendChild(face);
+    return cell;
+  }
+
+  function render(force){
+    if(!partners.length){
+      grid.innerHTML = '';
+      if(emptyMsg) emptyMsg.hidden = false;
+      return;
+    }
+    if(emptyMsg) emptyMsg.hidden = true;
+
+    var per = zowardHoneycombWidth(partners.length, perRowMax());
+    if(!force && per === lastPerRow) return;
+    lastPerRow = per;
+
+    var rows = zowardHoneycombRows(partners, per);
+    grid.innerHTML = '';
+    rows.forEach(function(row, i){
+      var nominal = (i % 2 === 0) ? per : per - 1;
+      var el = document.createElement('div');
+      el.className = 'hex-row';
+      row.forEach(function(partner){ el.appendChild(makeHex(partner)); });
+      if(partners.length >= 3){
+        for(var k = row.length; k < nominal; k++) el.appendChild(makeHex(null));
+      }
+      grid.appendChild(el);
+    });
+  }
+
+  function start(list){
+    partners = (list || []).filter(function(x){ return x && (x.logo || x.name); });
+    render(true);
+  }
+
+  var resizeTimer;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ render(false); }, 150);
+  });
+
+  if(typeof zowardApiEnabled === 'function' && zowardApiEnabled() && typeof zowardApiListPartners === 'function'){
+    zowardApiListPartners().then(start).catch(function(){
+      start(zowardLoadPartners() || ZOWARD_DEFAULT_PARTNERS);
+    });
+  } else {
+    start(zowardLoadPartners() || ZOWARD_DEFAULT_PARTNERS);
+  }
+})();
+</script>
+<script src="cms.js"></script>
+<script src="i18n.js"></script>
+<script src="social-data.js"></script>
+<script src="pages-data.js"></script>
+<script src="assistant-data.js"></script>
+<script src="assistant.js"></script>
+<script src="analytics.js"></script>
+<script src="pwa.js"></script>
+<script src="backgrounds-data.js"></script>
+</body>
+</html>

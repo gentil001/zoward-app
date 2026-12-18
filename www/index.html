@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoward: Cross-Sector Impact Recognition Platform</title>
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="images/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="images/favicon.ico" sizes="48x48">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#241C6F">
+<!-- profile-doc meta -->
+<meta name="description" content="Zoward is a cross-sector impact recognition platform that identifies, recognizes, and connects innovators, institutions, and investors demonstrating meaningful economic, business, technological, and community impact.">
+<link rel="canonical" href="https://zoward.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zoward">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="Zoward: Cross-Sector Impact Recognition Platform">
+<meta property="og:description" content="Zoward is a cross-sector impact recognition platform that identifies, recognizes, and connects innovators, institutions, and investors demonstrating meaningful economic, business, technological, and community impact.">
+<meta property="og:url" content="https://zoward.org/">
+<meta property="og:image" content="https://zoward.org/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zoward: Cross-Sector Impact Recognition Platform">
+<meta name="twitter:description" content="Zoward is a cross-sector impact recognition platform that identifies, recognizes, and connects innovators, institutions, and investors demonstrating meaningful economic, business, technological, and community impact.">
+<meta name="twitter:image" content="https://zoward.org/images/og-card.jpg">
+<!-- /profile-doc meta -->
+<!-- The two faces used above the fold: body text and headings. Preloaded so they
+     are fetched with the stylesheet rather than after it, which removes the
+     flash of fallback type on a slow connection. -->
+<link rel="preload" href="fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts.css" rel="stylesheet">
+<link href="site.css" rel="stylesheet">
+<link href="assistant.css" rel="stylesheet">
+<style>
+      *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:90px;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.7;
+    transition:background .3s ease, color .3s ease;
+  }
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.005em;color:var(--navy);line-height:1.1;margin:0;}
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow--dark{color:var(--navy);opacity:.68;}
+  .eyebrow::before{content:'';width:22px;height:1px;background:currentColor;display:inline-block;}
+  section{padding:110px 0;}
+  .section-tight{padding:56px 0;}
+  .navy-bg{background:var(--navy);color:#fff;}
+  .navy-bg h1,.navy-bg h2,.navy-bg h3{color:#fff;}
+  .cream-bg{background:var(--cream);}
+  .section-head{max-width:640px;margin:0 0 56px;}
+  .section-head.centered{margin-left:auto;margin-right:auto;text-align:center;}
+  .text-center{text-align:center;}
+  .section-head h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px;}
+  .section-head p{color:var(--gray);font-size:17px;}
+  .navy-bg .section-head p{color:#C7C2E6;}
+
+  /* nav */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--header-bg);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:20px;}
+  .logo{font-family:var(--font-head);font-weight:800;font-size:21px;letter-spacing:.02em;color:var(--navy);display:flex;align-items:center;gap:10px;flex-shrink:0;min-height:44px;}
+  .logo .mark{width:30px;height:30px;flex-shrink:0;}
+  .logo-img{height:34px;width:auto;}
+
+  /* segmented pill nav */
+  .pill-nav{
+    display:flex;align-items:center;gap:2px;
+    background:var(--surface);border-radius:30px;padding:6px;
+    box-shadow:0 6px 18px rgba(22,16,73,.08);
+    border:1px solid var(--line);
+  }
+  .pill-nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0;}
+  .pill-nav a{
+    display:flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;
+    color:var(--gray);padding:10px 18px;border-radius:24px;
+    transition:background .2s ease, color .2s ease;
+    min-height:44px;box-sizing:border-box;
+  }
+  .pill-nav a:hover{color:var(--navy);}
+  .pill-nav a.active{background:var(--gold-light);color:var(--navy);}
+  /* keep six items on one line on mid-size screens */
+  @media (max-width:1100px){.pill-nav a{padding:10px 12px;font-size:12.5px;min-height:44px;display:flex;align-items:center;}}
+  /* Programs sub nav (dropdown) */
+  .pill-nav li.has-sub{position:relative;}
+  .pill-nav .has-sub > a{display:flex;align-items:center;gap:6px;}
+  .pill-nav .sub-chev{flex-shrink:0;transition:transform .2s ease;}
+  .pill-nav .has-sub:hover .sub-chev,.pill-nav .has-sub:focus-within .sub-chev{transform:rotate(180deg);}
+  .pill-nav .sub-nav{
+    position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(6px);
+    min-width:230px;flex-direction:column;gap:2px;margin:0;padding:8px;list-style:none;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 18px 40px rgba(22,16,73,.14);
+    opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:120;
+  }
+  .pill-nav .sub-nav::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px;}
+  .pill-nav .has-sub:hover .sub-nav,.pill-nav .has-sub:focus-within .sub-nav{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+  .pill-nav .sub-nav a{display:block;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .pill-nav .sub-nav a:hover{background:var(--cream);color:var(--navy);}
+  @media (max-width:880px){
+    .pill-nav .sub-nav{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;min-width:0;padding:2px 0 0 14px;background:transparent;}
+    .pill-nav .sub-nav::before{display:none;}
+    .pill-nav .sub-chev{display:none;}
+  }
+
+
+  .nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+
+  .nav-cta{
+    font-family:var(--font-head);font-weight:700;font-size:13px;
+    background:var(--navy);color:#fff;padding:11px 24px;border-radius:2px;
+    text-transform:uppercase;letter-spacing:.04em;flex-shrink:0;
+    transition:background .25s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  .nav-cta:hover{background:var(--navy-dark);transform:translateY(-1px);box-shadow:0 8px 18px -6px rgba(36,28,111,.4);}
+  /* 44x44 so the only control that opens the mobile menu meets the
+     minimum touch target; the glyph itself stays 22px. */
+  .burger{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--navy);
+    width:44px;height:44px;padding:0;align-items:center;justify-content:center;}
+
+  /* hero search bar (always visible, works on all screen sizes) */
+  .hero-search{
+    display:flex;align-items:center;gap:10px;
+    max-width:340px;margin:0 auto 44px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:30px;padding:11px 20px;
+    color:#E4E2F2;position:relative;z-index:2;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .hero-search:focus-within{border-color:var(--gold);background:rgba(255,255,255,0.12);}
+  .hero-search-input{
+    flex:1;background:none;border:none;outline:none;
+    font-family:var(--font-body);font-size:14px;color:#fff;
+  }
+  .hero-search-input::placeholder{color:#B7B2DA;}
+
+  .search-results{
+    max-width:340px;margin:0 auto 28px;text-align:left;
+    background:var(--surface);border-radius:10px;overflow-y:auto;max-height:360px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+    display:none;position:relative;z-index:3;
+  }
+  .search-results.is-open{display:block;}
+  .search-result-snippet{
+    font-size:12px;line-height:1.5;color:var(--muted,#6b6880);
+    margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;text-align:left;
+  }
+  .search-result-item{
+    display:block;padding:12px 18px;border-bottom:1px solid var(--line);
+    cursor:pointer;transition:background .15s ease;
+  }
+  .search-result-item:last-child{border-bottom:none;}
+  .search-result-item:hover, .search-result-item.is-active{background:var(--cream);}
+  .search-result-title{font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--navy);}
+  .search-result-meta{font-size:12px;color:var(--gray);margin-top:2px;}
+  .search-no-results{padding:16px 18px;font-size:13px;color:var(--gray);}
+
+  @media (max-width:880px){
+    .pill-nav{display:none;}
+    .nav-cta{display:none;}
+    .burger{display:flex;}
+
+    /* Mobile menu: a sheet pinned under the header that scrolls on its own.
+       The old version was absolutely positioned inside the header, so it grew
+       past the screen and everything below "Other Programs" was unreachable. */
+    /* backdrop-filter on <header> makes it the containing block for fixed children,
+       which collapsed this sheet to the header's own height. Dropping the blur while
+       the menu is open lets the sheet size against the viewport instead. */
+    header.nav-open{
+      backdrop-filter:none;-webkit-backdrop-filter:none;
+      background:var(--surface);
+    }
+    header.nav-open .pill-nav{
+      display:block;position:fixed;
+      top:var(--header-h,77px);left:0;right:0;bottom:0;
+      background:var(--surface);
+      border:0;border-radius:0;box-shadow:0 12px 24px rgba(22,16,73,.1);
+      padding:10px 0 40px;margin:0;
+      overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+      z-index:99;
+    }
+    header.nav-open .pill-nav > ul{flex-direction:column;gap:0;padding:0 16px;width:100%;}
+    header.nav-open .pill-nav li{width:100%;}
+    header.nav-open .pill-nav a{
+      display:flex;align-items:center;width:100%;box-sizing:border-box;
+      padding:13px 14px;border-radius:8px;
+      font-size:15px;font-weight:700;color:var(--navy);min-height:48px;
+    }
+    header.nav-open .pill-nav a:hover{background:var(--cream);}
+    /* a full-width gold slab for the current page was overpowering; a rule reads calmer */
+    header.nav-open .pill-nav a.active{
+      background:transparent;color:var(--navy);
+      box-shadow:inset 3px 0 0 var(--gold);border-radius:0 8px 8px 0;
+    }
+    header.nav-open .pill-nav .sub-chev{display:none;}
+    /* sub-items sit open and indented instead of behaving like a hover dropdown */
+    header.nav-open .pill-nav .sub-nav{
+      position:static;transform:none;opacity:1;visibility:visible;display:block;
+      min-width:0;margin:2px 0 8px 22px;padding:0 0 0 12px;
+      background:transparent;border:0;border-left:1px solid var(--line);
+      border-radius:0;box-shadow:none;
+    }
+    header.nav-open .pill-nav .sub-nav a{
+      font-size:14px;font-weight:500;color:var(--ink);
+      padding:11px 12px;min-height:44px;white-space:normal;
+    }
+    body.nav-open{overflow:hidden;}
+  }
+
+  /* hero */
+  .hero{
+    background:radial-gradient(ellipse at top left, #2D2480 0%, var(--navy-dark) 60%);
+    color:#fff;position:relative;overflow:hidden;
+    padding:70px 0 120px;text-align:center;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(201,168,76,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,.06) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at center, black 0%, transparent 75%);
+  }
+  .hero-inner{position:relative;z-index:1;}
+  #hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+
+  /* Background footage behind a dark band. The clip is decorative only, so it is
+     hidden from assistive tech and can never take focus. */
+  /* Original generative backdrop: a slow drifting network, drawn in code.
+     Sits on the navy band, where white threads read without competing with the type. */
+  #principle,#about,#ambition{position:relative;overflow:hidden;}
+  .section-art{
+    position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+    /* Cleared through the middle, where the copy sits: a node drifting behind grey
+       body text drops it below the 4.5:1 contrast floor. The art reads in the margins. */
+    -webkit-mask-image:radial-gradient(ellipse 46% 62% at 50% 50%, transparent 55%, #000 100%);
+    mask-image:radial-gradient(ellipse 46% 62% at 50% 50%, transparent 55%, #000 100%);
+  }
+  /* On a phone the copy fills the width, leaving no margin for the art to live in.
+     It is decoration, so it goes rather than sit behind the text. */
+  @media (max-width:860px){ .section-art{display:none;} }
+  #principle > .container,#about > .container,#ambition > .container{position:relative;z-index:1;}
+
+  
+
+  /* 3D tilt-ready surfaces */
+  .tilt{
+    transform-style:preserve-3d;
+    perspective:800px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+    will-change:transform;
+  }
+  .event-cell.tilt:hover, .blog-card.tilt:hover{
+    box-shadow:0 22px 40px -12px rgba(36,28,111,.28);
+    z-index:2;
+  }
+  .registry-row.tilt{transition:transform .3s ease, background .2s ease;}
+  .hero .eyebrow{justify-content:center;color:var(--gold-light);}
+  /* .hero h1 is the rule for a full hero headline, which this page does not
+     use. The tagline carries the h1 only for document structure, so it keeps
+     the eyebrow's size and spacing rather than inheriting headline type. */
+  .hero h1.eyebrow{font-size:12px;letter-spacing:.14em;max-width:none;margin:1em auto 18px;}
+  .hero .eyebrow::before,.hero .eyebrow::after{content:'';width:22px;height:1px;background:currentColor;}
+  .hero h1{
+    font-size:clamp(34px,6vw,62px);max-width:880px;margin:0 auto 26px;
+    letter-spacing:-.01em;
+  }
+  .hero p.sub{max-width:600px;margin:0 auto 42px;font-size:18px;color:#CDC8EA;}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-head);font-weight:700;font-size:14px;
+    padding:16px 34px;border-radius:2px;letter-spacing:.03em;
+    border:1.5px solid transparent;cursor:pointer;transition:all .2s ease;
+    display:inline-block;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy-dark);}
+  .btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);}
+  .btn-outline{border-color:rgba(255,255,255,.4);color:#fff;}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+  .btn-outline-navy{border-color:var(--navy);color:var(--navy);}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff;}
+
+  /* seal signature element */
+  .seal{
+    width:150px;height:150px;margin:0 auto 34px;position:relative;
+  }
+  .seal svg{width:100%;height:100%;}
+  .seal-logo{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:56%;height:auto;
+  }
+  .seal-ring{animation:spin 40s linear infinite;transform-origin:center;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.seal-ring{animation:none;}}
+
+  /* problem statement */
+  .problem-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:start;}
+  .problem-copy p{font-size:18px;color:var(--gray);margin-bottom:20px;}
+  .problem-copy strong{color:var(--navy);}
+  @media (max-width:860px){.problem-wrap{grid-template-columns:1fr;gap:24px;}}
+
+  /* The gap, drawn. Both columns are things the section's own text names; the empty
+     middle is the point. Built in markup, not as an SVG file, so the words translate,
+     are editable from the admin and are read aloud. */
+  .gapfig{margin:40px 0 0;padding:34px 30px 28px;background:#fff;
+    border:1px solid var(--line);border-radius:16px;}
+  .gapfig-stage{display:grid;grid-template-columns:1fr 210px 1fr;align-items:center;gap:0;}
+  .gapfig-head{margin:0 0 16px;font-family:var(--font-head);font-weight:700;font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--gray);}
+  .gapfig-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .gapfig-list li{font-family:var(--font-head);font-weight:600;font-size:15px;color:var(--navy);
+    background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:11px 14px;}
+  .gapfig-side--b{text-align:right;}
+  .gapfig-side--b .gapfig-list li{text-align:right;}
+
+  /* Two arrows reaching for each other and stopping short. */
+  .gapfig-break{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;}
+  .gapfig-arrows{display:flex;align-items:center;justify-content:center;width:100%;height:2px;}
+  .gapfig-arrow{flex:1;height:2px;background:
+    repeating-linear-gradient(90deg,#B9B2C6 0 5px,transparent 5px 10px);position:relative;}
+  .gapfig-arrow::after{content:"";position:absolute;top:-4px;
+    border-top:5px solid transparent;border-bottom:5px solid transparent;}
+  .gapfig-arrow--l::after{right:-1px;border-left:7px solid #B9B2C6;}
+  .gapfig-arrow--r::after{left:-1px;border-right:7px solid #B9B2C6;}
+  .gapfig-void{width:58px;flex:none;}
+  .gapfig-mark{font-family:var(--font-head);font-weight:700;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--navy);text-align:center;line-height:1.45;max-width:150px;}
+  .gapfig-cap{margin:26px 0 0;text-align:center;font-family:var(--font-head);font-weight:600;
+    font-size:15px;color:var(--navy);}
+
+  @media (max-width:700px){
+    .gapfig{padding:28px 20px 24px;}
+    .gapfig-stage{grid-template-columns:1fr;gap:0;}
+    .gapfig-side--b{text-align:left;}
+    .gapfig-side--b .gapfig-list li{text-align:left;}
+    .gapfig-break{flex-direction:row;gap:14px;padding:22px 0;}
+    .gapfig-arrows{flex-direction:column;width:2px;height:104px;}
+    .gapfig-arrow{width:2px;flex:1;height:auto;
+      background:repeating-linear-gradient(180deg,#B9B2C6 0 5px,transparent 5px 10px);}
+    .gapfig-arrow::after{top:auto;left:-4px;right:auto;border-left:5px solid transparent;
+      border-right:5px solid transparent;border-top:none;border-bottom:none;}
+    .gapfig-arrow--l::after{bottom:-1px;border-top:7px solid #B9B2C6;}
+    .gapfig-arrow--r::after{top:-1px;border-bottom:7px solid #B9B2C6;}
+    .gapfig-void{width:2px;height:30px;}
+  }
+
+  /* registry grid (focus areas / events) */
+  .registry{border-top:1px solid var(--line);}
+  .registry-row{
+    display:grid;grid-template-columns:60px 1fr 1.4fr;gap:32px;
+    padding:34px 0;border-bottom:1px solid var(--line);align-items:center;
+  }
+  .registry-row:hover{background:var(--cream);}
+  .registry-num{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--navy);letter-spacing:.05em;}
+  .registry-title h3{font-size:20px;}
+  .registry-desc p{color:var(--gray);font-size:15px;}
+
+  @media (max-width:760px){
+    .registry-row{grid-template-columns:1fr;gap:8px;padding:24px 0;}
+  }
+
+  /* vision / mission */
+  .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .vm-card{border-left:2px solid var(--gold);padding-left:28px;}
+  .vm-card h3{font-size:22px;margin-bottom:14px;}
+  .vm-card p{color:var(--gray);font-size:16px;}
+  @media (max-width:760px){.vm-grid{grid-template-columns:1fr;gap:36px;}}
+
+  /* value chain timeline */
+  .value-chain{
+    position:relative;display:flex;flex-wrap:wrap;justify-content:center;
+    max-width:1000px;margin:0 auto;padding-top:6px;row-gap:40px;
+  }
+  .value-chain::before{
+    content:'';position:absolute;top:30px;left:6%;right:6%;height:2px;
+    background:linear-gradient(to right, var(--line) 0%, var(--gold-light) 15%, var(--gold) 50%, var(--gold-light) 85%, var(--line) 100%);
+    z-index:0;
+  }
+  .vc-step{
+    position:relative;z-index:1;flex:1 1 120px;max-width:150px;
+    text-align:center;padding:0 6px;
+  }
+  .vc-node{
+    width:52px;height:52px;border-radius:50%;margin:0 auto 14px;
+    background:var(--surface);border:2px solid var(--gold);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-head);font-weight:700;font-size:15px;
+    box-shadow:0 6px 14px rgba(201,168,76,.25);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .vc-step:hover .vc-node{transform:translateY(-4px);box-shadow:0 10px 20px rgba(201,168,76,.35);}
+  .vc-label{font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--navy);line-height:1.3;}
+  .vc-node--final{background:var(--gold);color:#fff;border-color:var(--gold);}
+  .vc-label--final{color:var(--navy);}
+  @media (max-width:780px){
+    .value-chain{flex-direction:column;align-items:flex-start;row-gap:0;max-width:340px;}
+    .value-chain::before{top:0;bottom:0;left:25px;right:auto;width:2px;height:auto;
+      background:linear-gradient(to bottom, var(--line) 0%, var(--gold-light) 15%, var(--gold) 50%, var(--gold-light) 85%, var(--line) 100%);}
+    .vc-step{
+      display:flex;align-items:center;text-align:left;gap:18px;
+      max-width:none;width:100%;padding:14px 0;
+    }
+    .vc-node{margin:0;flex-shrink:0;}
+    .vc-label{font-size:14px;}
+  }
+
+  /* core brand principle */
+  .principle-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);
+    max-width:1000px;margin:0 auto;
+  }
+  .principle-item{
+    background:var(--navy-dark);padding:30px 18px;text-align:center;
+    font-size:14px;color:#D9D6EE;line-height:1.5;
+  }
+  .principle-mark{
+    display:block;font-family:var(--font-head);font-weight:700;color:var(--gold);
+    font-size:13px;letter-spacing:.05em;margin-bottom:12px;
+  }
+  @media (max-width:900px){.principle-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:600px){.principle-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:420px){.principle-grid{grid-template-columns:1fr;}}
+
+  /* what zoward does */
+  .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
+  .pillar-card{text-align:left;}
+  .pillar-mark{
+    display:inline-block;width:38px;height:38px;border-radius:50%;
+    background:var(--gold-light);color:var(--navy);font-family:var(--font-head);
+    font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .pillar-card h3{font-size:18px;margin-bottom:10px;}
+  .pillar-card p{color:var(--gray);font-size:14px;}
+  @media (max-width:900px){.pillar-grid{grid-template-columns:1fr;gap:32px;}}
+  @media (max-width:520px){.pillar-grid{grid-template-columns:1fr;}}
+
+  /* ecosystem two-column */
+  .ecosystem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .ecosystem-col{background:var(--surface);padding:36px 32px;}
+  .ecosystem-col h3{font-size:19px;margin-bottom:18px;}
+  .ecosystem-col ul{list-style:none;margin:0;padding:0;}
+  .ecosystem-col li{
+    padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  .ecosystem-col li:last-child{border-bottom:none;}
+  .ecosystem-col li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+  @media (max-width:900px){.ecosystem-grid{grid-template-columns:1fr;}}
+
+  /* differentiation callout */
+  .diff-callout{text-align:center;max-width:760px;margin:0 auto;}
+  .diff-callout p.lead{font-size:17px;color:var(--gray);margin-bottom:22px;}
+  .diff-callout .diff-line{
+    font-family:var(--font-display);font-weight:600;font-size:clamp(22px,3vw,32px);
+    color:var(--navy);line-height:1.35;
+  }
+  .diff-callout .diff-line span{color:var(--navy);}
+
+  /* The same geometry as the gap figure three sections up, with the route filled in.
+     The pairing is the argument: that section shows the break, this one shows the span. */
+  .bridgefig{max-width:880px;margin:38px auto 30px;padding:40px 30px;border-radius:18px;
+    background:radial-gradient(ellipse 70% 90% at 50% 40%, #2E2585 0%, var(--navy-dark) 78%);}
+  .bridgefig-stage{display:grid;grid-template-columns:1fr 210px 1fr;align-items:center;}
+  .bridgefig-bank{font-family:var(--font-head);font-weight:600;font-size:15px;color:#fff;
+    border:1px solid rgba(201,168,76,.45);border-radius:10px;padding:18px 16px;text-align:center;}
+  .bridgefig-span{position:relative;display:flex;align-items:center;justify-content:center;height:46px;}
+  .bridgefig-deck{position:absolute;left:-10px;right:-10px;top:50%;margin-top:-2px;height:4px;
+    background:var(--gold);border-radius:2px;}
+  .bridgefig-deck::before,.bridgefig-deck::after{content:"";position:absolute;top:-5px;
+    border-top:7px solid transparent;border-bottom:7px solid transparent;}
+  .bridgefig-deck::before{left:-7px;border-right:8px solid var(--gold);}
+  .bridgefig-deck::after{right:-7px;border-left:8px solid var(--gold);}
+  .bridgefig-label{position:relative;background:var(--gold);color:var(--navy-dark);
+    font-family:var(--font-head);font-weight:800;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;padding:10px 16px;border-radius:999px;}
+  @media (max-width:700px){
+    .bridgefig{padding:30px 20px;}
+    .bridgefig-stage{grid-template-columns:1fr;gap:0;}
+    .bridgefig-span{height:96px;}
+    .bridgefig-deck{left:50%;right:auto;margin-left:-2px;top:-8px;bottom:-8px;height:auto;width:4px;margin-top:0;}
+    .bridgefig-deck::before,.bridgefig-deck::after{left:-5px;right:auto;
+      border-left:7px solid transparent;border-right:7px solid transparent;border-top:none;border-bottom:none;}
+    .bridgefig-deck::before{top:-7px;border-bottom:8px solid var(--gold);}
+    .bridgefig-deck::after{top:auto;bottom:-7px;border-top:8px solid var(--gold);}
+  }
+
+  /* ways to partner chips */
+  .partner-chip-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px;}
+  .cta-band .partner-chip{background:var(--cream);border:1px solid var(--line);color:var(--navy);}
+  .partner-chip{
+    font-size:13px;font-weight:600;padding:10px 18px;border-radius:20px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;
+  }
+
+  /* event type cards (platform events) */
+  .event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .event-cell{background:var(--surface);padding:38px 28px;}
+  .event-cell{scroll-margin-top:120px;}
+  .event-cell:target{box-shadow:inset 0 0 0 2px var(--gold);}
+  .event-cell .registry-num{display:block;margin-bottom:16px;}
+  .event-cell h3{font-size:19px;margin-bottom:10px;}
+  .event-cell p{color:var(--gray);font-size:14px;}
+  @media (max-width:820px){.event-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.event-grid{grid-template-columns:1fr;}}
+
+  /* founders / leadership */
+  .founder-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .founder-card{background:var(--surface);padding:36px 22px;text-align:center;}
+  .founder-avatar{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--navy);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-head);font-weight:700;font-size:16px;
+    margin:0 auto 18px;
+  }
+  .founder-card .registry-num{display:block;margin-bottom:10px;}
+  .founder-card h3{font-size:16px;margin-bottom:8px;}
+  .founder-card p{color:var(--gray);font-size:13px;}
+  @media (max-width:980px){.founder-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:640px){.founder-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:420px){.founder-grid{grid-template-columns:1fr;}}
+
+  /* ecosystem tags */
+  .tag-row{display:flex;flex-wrap:wrap;gap:14px;}
+  .tag{
+    border:1px solid var(--line);padding:14px 24px;font-size:14px;font-weight:600;
+    border-radius:2px;background:var(--surface);
+  }
+
+  /* quote */
+  .quote-section{background:var(--navy-dark);color:#fff;text-align:center;padding:130px 24px;position:relative;}
+  .quote-section .gold-rule{width:50px;height:2px;background:var(--gold);margin:0 auto 36px;}
+  .quote-section blockquote{
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(18px,2.4vw,27px);max-width:920px;margin:0 auto;line-height:1.35;
+  }
+  .quote-title{font-family:var(--font-body);font-weight:700;font-size:15px;color:var(--gold-light);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;}
+
+  /* blog */
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .blog-card{border:1px solid var(--line);}
+  .blog-thumb{height:170px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);position:relative;overflow:hidden;}
+  .blog-thumb::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.15) 1px, transparent 1px),linear-gradient(90deg, rgba(201,168,76,.15) 1px, transparent 1px);background-size:24px 24px;}
+  .blog-body{padding:26px;}
+  .blog-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin-bottom:10px;display:block;}
+  .blog-body h3{font-size:17px;margin-bottom:10px;}
+  .blog-body p{font-size:14px;color:var(--gray);}
+  @media (max-width:900px){.blog-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.blog-grid{grid-template-columns:1fr;}}
+
+  /* partnership cta */
+  .cta-band{background:var(--surface);color:var(--navy-dark);text-align:center;padding:90px 24px;border-top:1px solid var(--line);}
+  .cta-band h2{color:var(--navy-dark);font-size:clamp(26px,3.4vw,38px);margin-bottom:16px;}
+  .cta-band p{max-width:560px;margin:0 auto 34px;font-size:16px;opacity:.85;}
+  .cta-band .btn-outline-navy{border-color:var(--navy-dark);color:var(--navy-dark);}
+  .cta-band .btn-outline-navy:hover{background:var(--navy-dark);color:var(--gold);}
+
+  /* footer */
+  footer{background:var(--navy-dark);color:#B6B2D6;padding:70px 0 30px;font-size:14px;}
+  .footer-motto{font-family:var(--font-head);color:var(--gold);font-size:15px;letter-spacing:.04em;margin-bottom:40px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:50px;}
+  .footer-grid h4{color:#fff;font-family:var(--font-body);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;}
+  .footer-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;}
+  .footer-grid li a{display:inline-block;padding:6px 0;}
+  .footer-grid a:hover{color:var(--gold-light);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#9893BE;}
+  .footer-bottom a{display:inline-block;padding:4px 0;}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
+
+  /* recognition + ecosystem additions */
+  .principle-lead{text-align:center;color:#C7C2E6;font-size:15px;margin:0 0 20px;}
+  .principle-note{text-align:center;color:#C7C2E6;font-size:15px;max-width:760px;margin:32px auto 0;}
+  .philosophy-note{max-width:760px;margin:36px 0 0;color:var(--gray);font-size:16px;}
+  .ecosystem-col p{font-size:14px;color:var(--gray);margin:0 0 16px;}
+  .event-cell p + p{margin-top:12px;}
+  .ambition-lead{text-align:center;font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--navy);margin:0 0 24px;}
+  .ambition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:0 auto;}
+  .ambition-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 20px;font-size:14px;color:var(--ink);line-height:1.5;}
+  .ambition-item span{display:block;font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--navy);margin-bottom:10px;}
+  @media (max-width:900px){.ambition-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.ambition-grid{grid-template-columns:1fr;}}
+
+  /* illustrations */
+  .about-split{max-width:720px;}
+  .event-media{margin:-38px -28px 26px;overflow:hidden;}
+  .event-media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .5s ease;}
+  .event-cell:hover .event-media img{transform:scale(1.05);}
+  .eco-icon{display:block;width:64px;height:64px;margin-bottom:18px;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  /* The reveal starts hidden, so anything that stops the observer running --
+     reduced motion, a blocked or failed script -- would leave the page blank.
+     Both fallbacks below show the content instead. */
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#home">Skip to content</a>
+
+<header>
+  <div class="container nav-row">
+    <a href="index.html" class="logo">
+      <img src="images/zoward-logo.png" alt="Zoward" class="logo-img" width="314" height="122">
+    </a>
+
+    <nav class="pill-nav">
+      <ul>
+        <li><a href="index.html" class="nav-link" data-targets="home">Home</a></li>
+        <li class="has-sub">
+          <a href="#about" class="nav-link" data-targets="about gap role what-we-do" aria-haspopup="true">About<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="#about">About ZOWARD</a></li>
+            <li><a href="#vision-mission">Vision &amp; Mission</a></li>
+            <li><a href="#what-we-do">What We Do</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="#principle" class="nav-link" data-targets="principle philosophy recognition-categories" aria-haspopup="true">Recognition<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="#principle">Recognition Overview</a></li>
+            <li><a href="#recognition-categories">Recognition Categories</a></li>
+            <li><a href="guidelines.html">Evaluation Criteria &amp; Process</a></li>
+            <li><a href="registration.html">Nominate / Apply</a></li>
+            <li><a href="recipients.html">Award Recipients</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="#programs" class="nav-link" data-targets="programs" aria-haspopup="true">Programs<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="#conferences-summits">Conferences &amp; Summits</a></li>
+            <li><a href="#award-ceremonies">Award Ceremonies</a></li>
+            <li><a href="#other-programs">Other Programs</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="#ecosystem" class="nav-link" data-targets="ecosystem differentiation ambition partner" aria-haspopup="true">Ecosystem<svg class="sub-chev" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+          <ul class="sub-nav">
+            <li><a href="ecosystem.html?kind=innovator">Innovators</a></li>
+            <li><a href="ecosystem.html?kind=institution">Institutions</a></li>
+            <li><a href="ecosystem.html?kind=investor">Investors</a></li>
+            <li><a href="partnerships.html">Partnership Opportunities</a></li>
+            <li><a href="partners.html">Our Partners</a></li>
+          </ul>
+        </li>
+        <li><a href="news.html" class="nav-link">News &amp; Updates</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" data-active="en"><span data-lang="en">EN</span><span data-lang="fr">FR</span></button>
+      <button class="burger">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="container hero-inner">
+    <div class="seal">
+      <svg class="seal-ring" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="57" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.85"/>
+        <circle cx="60" cy="60" r="47" stroke="#FFFFFF" stroke-width="0.6" stroke-dasharray="2 6" stroke-opacity="0.55"/>
+      </svg>
+      <img src="images/zoward-seal.png" alt="Zoward" class="seal-logo" width="320" height="320">
+    </div>
+    <div class="hero-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="7.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <input type="text" class="hero-search-input" id="site-search-input" placeholder="Search Zoward…" aria-label="Search" autocomplete="off">
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <!-- Zoward's own tagline, carried as the page's h1 so the homepage has a
+         top-level heading for search engines and screen readers. Styling is
+         unchanged: .eyebrow outranks the global h1 rule on every property it
+         sets, and the rule below restores the margin the <p> had. -->
+    <h1 class="eyebrow">Excellence is the Standard</h1>
+    <p class="sub">Zoward is a cross-sector impact recognition platform that identifies, recognizes, and connects innovators, institutions, and investors demonstrating meaningful impact through innovation and measurable achievements.</p>
+    <div class="hero-ctas">
+      <a href="guidelines.html" class="btn btn-gold">Join the Ecosystem</a>
+      <a href="#programs" class="btn btn-outline">Explore Our Programs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / COMPANY OVERVIEW -->
+<section id="about">
+  <canvas class="section-art" id="about-art" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="about-split">
+    <div class="section-head reveal" style="margin:0;max-width:720px;">
+      <p class="eyebrow eyebrow--dark">About ZOWARD</p>
+      <h2>Impact is the proof</h2>
+      <p>Zoward is a cross-sector impact recognition platform designed to identify, recognize, and connect innovators, institutions, and investors demonstrating meaningful economic, business, technological, and community impact through innovation and measurable achievements.</p>
+      <p style="margin-top:14px;">Built on the belief that excellence should be demonstrated through meaningful outcomes, Zoward provides structured recognition and strategic engagement opportunities that make significant achievements more visible, credible, and discoverable.</p>
+    </div>
+    </div>
+    <div class="section-head reveal" id="vision-mission" style="margin:56px 0 28px;">
+      <p class="eyebrow eyebrow--dark">Vision &amp; Mission</p>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card reveal">
+        <h3>Vision</h3>
+        <p>To become a leading global platform for identifying, recognizing, amplifying, and connecting meaningful impact across industries.</p>
+      </div>
+      <div class="vm-card reveal">
+        <h3>Mission</h3>
+        <p>To identify and recognize innovators, institutions, and investors demonstrating meaningful impact through innovation and measurable achievements, while facilitating strategic connections that advance their contributions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="cream-bg" id="gap">
+  <div class="container">
+    <div class="problem-wrap">
+      <div class="reveal">
+        <p class="eyebrow eyebrow--dark">The Gap We Close</p>
+      </div>
+      <div class="problem-copy reveal">
+        <h2 style="margin-bottom:22px;font-size:clamp(26px,3vw,36px);">Impact shouldn't be invisible</h2>
+        <p>Across industries, significant innovation, excellence, and impact exist, but they are often under-recognized, insufficiently visible, and disconnected from opportunities. Innovators developing practical solutions, institutions delivering valuable products and services, and investors supporting meaningful ventures may have significant achievements, yet their contributions are not always visible or understood beyond their immediate sectors and networks.</p>
+        <p>At the same time, investors, businesses, institutions, and other strategic stakeholders may be looking for credible innovations, established institutions, and opportunities to support, invest in, or collaborate with. <strong>The challenge is therefore not simply a lack of recognition, but the limited connection between demonstrated impact and the people, capital, institutions, and opportunities that can advance it.</strong></p>
+      </div>
+    </div>
+
+    <figure class="gapfig reveal">
+      <div class="gapfig-stage">
+        <div class="gapfig-side">
+          <p class="gapfig-head">Work that already exists</p>
+          <ul class="gapfig-list">
+            <li>Practical solutions</li>
+            <li>Products and services</li>
+            <li>Meaningful ventures</li>
+          </ul>
+        </div>
+        <div class="gapfig-break">
+          <span class="gapfig-mark">Barely see each other</span>
+          <span class="gapfig-arrows" aria-hidden="true">
+            <span class="gapfig-arrow gapfig-arrow--l"></span>
+            <span class="gapfig-void"></span>
+            <span class="gapfig-arrow gapfig-arrow--r"></span>
+          </span>
+        </div>
+        <div class="gapfig-side gapfig-side--b">
+          <p class="gapfig-head">People searching for it</p>
+          <ul class="gapfig-list">
+            <li>Investors</li>
+            <li>Businesses</li>
+            <li>Institutions</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption class="gapfig-cap">Both sides are already out there. Neither can see the other.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ZOWARD'S ROLE -->
+<section id="role" class="has-video">
+  <video class="section-video" id="role-video" poster="images/principle-bg.jpg"
+         muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source src="media/principle-bg.webm" type="video/webm">
+    <source src="media/principle-bg.mp4" type="video/mp4">
+  </video>
+  <div class="section-video-scrim" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head centered reveal">
+      <p class="eyebrow eyebrow--dark">Zoward's Role</p>
+      <h2>How we bridge the gap</h2>
+      <p>Zoward addresses this gap by identifying meaningful innovation and impact, recognizing demonstrated excellence, and creating pathways for recognized impact creators to connect with relevant stakeholders and opportunities.</p>
+    </div>
+    <div class="value-chain reveal">
+      <div class="vc-step"><div class="vc-node">01</div><div class="vc-label">Impact</div></div>
+      <div class="vc-step"><div class="vc-node">02</div><div class="vc-label">Recognition</div></div>
+      <div class="vc-step"><div class="vc-node">03</div><div class="vc-label">Credibility</div></div>
+      <div class="vc-step"><div class="vc-node">04</div><div class="vc-label">Visibility</div></div>
+      <div class="vc-step"><div class="vc-node">05</div><div class="vc-label">Discovery</div></div>
+      <div class="vc-step"><div class="vc-node">06</div><div class="vc-label">Connection</div></div>
+      <div class="vc-step vc-step--final"><div class="vc-node vc-node--final">07</div><div class="vc-label vc-label--final">Collaboration</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT ZOWARD DOES -->
+<section class="cream-bg" id="what-we-do">
+  <div class="container">
+    <div class="section-head centered reveal">
+      <p class="eyebrow eyebrow--dark">What Zoward Does</p>
+      <h2>Three dimensions, one platform</h2>
+    </div>
+    <div class="pillar-grid reveal">
+      <div class="pillar-card">
+        <span class="pillar-mark">01</span>
+        <h3>Recognition</h3>
+        <p>Identifying and recognizing meaningful impact. Zoward identifies and recognizes innovators, institutions, and investors demonstrating meaningful achievements and measurable impact.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-mark">02</span>
+        <h3>Visibility &amp; Discovery</h3>
+        <p>Making innovators, institutions, achievements, and initiatives visible. Recognition and exposure help establish the credibility of demonstrated achievements and make meaningful work more discoverable.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-mark">03</span>
+        <h3>Strategic Connections</h3>
+        <p>Creating opportunities for collaboration among innovators, institutions, and investors, and encouraging cross-sector relationships that support partnerships, investment, and knowledge exchange.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION OVERVIEW / CORE BRAND PRINCIPLE -->
+<section class="navy-bg" id="principle">
+  <canvas class="section-art" id="principle-art" data-ink="255,255,255" data-accent="201,168,76" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="section-head centered reveal">
+      <p class="eyebrow">Recognition Overview</p>
+      <h2>Excellence is the standard. Impact is the proof.</h2>
+      <p>Zoward believes excellence should be demonstrated through meaningful outcomes rather than popularity, status, or activity alone. Recognition must therefore be grounded in actual achievements, their significance, and the value they create.</p>
+    </div>
+    <p class="principle-lead reveal">Zoward's assessment framework considers:</p>
+    <div class="principle-grid reveal">
+      <div class="principle-item"><span class="principle-mark">01</span>Innovation and demonstrated excellence</div>
+      <div class="principle-item"><span class="principle-mark">02</span>Economic value and contribution</div>
+      <div class="principle-item"><span class="principle-mark">03</span>Practical application and measurable results</div>
+      <div class="principle-item"><span class="principle-mark">04</span>Sustainability and potential for continued growth</div>
+      <div class="principle-item"><span class="principle-mark">05</span>Contribution to industry or ecosystem development</div>
+      <div class="principle-item"><span class="principle-mark">06</span>Evidence supporting claimed achievements</div>
+    </div>
+    <p class="principle-note reveal">Zoward aims to establish structured assessment criteria, transparent evaluation processes, and appropriate verification mechanisms to safeguard the credibility, fairness, and integrity of its recognition programs.</p>
+    <div class="text-center reveal" style="margin-top:32px;">
+      <a href="guidelines.html" class="btn btn-outline">Evaluation Criteria &amp; Process</a>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION & IMPACT PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow--dark">Innovation &amp; Impact Philosophy</p>
+      <h2>Innovation is more than technology</h2>
+      <p>Zoward recognizes innovation across sectors, industries, and fields of activity. Innovation is not limited to technology. It encompasses developed products, implemented services, improved business models, applied processes, and practical solutions that address existing challenges, create new opportunities, or generate meaningful economic and community value.</p>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card reveal">
+        <h3>Innovation</h3>
+        <p>The development, introduction, or improvement of products, services, processes, business models, technologies, or solutions that address challenges, improve existing systems, or create new opportunities.</p>
+      </div>
+      <div class="vm-card reveal">
+        <h3>Economic &amp; Community Value</h3>
+        <p>The ability of an innovation or achievement to generate revenue, create employment, develop markets, improve productivity, attract investment, address community challenges, or create sustainable opportunities.</p>
+      </div>
+    </div>
+    <p class="philosophy-note reveal">Neither dimension counts on its own. Zoward recognizes demonstrated achievements that combine the two: innovation that has produced measurable economic or community value, rather than novelty on its own.</p>
+  </div>
+</section>
+
+<!-- RECOGNITION CATEGORIES -->
+<section id="recognition-categories" class="cream-bg">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow--dark">Core Recognition Areas</p>
+      <h2>Where we recognize impact</h2>
+      <p>Four registers of measurable excellence, each tracked and elevated on its own terms.</p>
+    </div>
+    <div class="registry reveal">
+      <div class="registry-row tilt">
+        <div class="registry-num"><span>N°01</span></div>
+        <div class="registry-title"><h3>Innovation &amp; Business Impact</h3></div>
+        <div class="registry-desc"><p>Recognizing innovators and institutions whose developed products, implemented services, technological advancements, and business solutions demonstrate meaningful innovation and create economic or community value.</p></div>
+      </div>
+      <div class="registry-row tilt">
+        <div class="registry-num"><span>N°02</span></div>
+        <div class="registry-title"><h3>Economic &amp; Industry Impact</h3></div>
+        <div class="registry-desc"><p>Recognizing innovators and institutions contributing to economic growth, employment generation, market development, productivity, and industry advancement.</p></div>
+      </div>
+      <div class="registry-row tilt">
+        <div class="registry-num"><span>N°03</span></div>
+        <div class="registry-title"><h3>Organizational &amp; Institutional Impact</h3></div>
+        <div class="registry-desc"><p>Recognizing institutions whose operations, programs, initiatives, and institutional contributions generate meaningful economic, technological, or community outcomes.</p></div>
+      </div>
+      <div class="registry-row tilt">
+        <div class="registry-num"><span>N°04</span></div>
+        <div class="registry-title"><h3>Investment &amp; Capital Impact</h3></div>
+        <div class="registry-desc"><p>Recognizing investors whose investment decisions and capital allocation contribute to innovation, institutional growth, economic development, and meaningful community impact.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow--dark">Programs</p>
+      <h2>How recognition comes to life</h2>
+      <p>Zoward uses structured engagements to bring together impact creators, industry stakeholders, and strategic partners.</p>
+    </div>
+    <div class="event-grid reveal">
+      <div class="event-cell tilt" id="conferences-summits">
+        <div class="event-media"><img src="images/program-conferences-summits.jpg" alt="A modern conference auditorium with tiered seating facing a stage and screen" loading="lazy" width="736" height="736"></div>
+        <span class="registry-num">N°01</span>
+        <h3>Conferences &amp; Summits</h3>
+        <p>Conferences are knowledge-sharing platforms featuring business presentations, innovation showcases, exhibitions, and discussions focused on entrepreneurship, economic development, industry advancement, and ecosystem growth.</p>
+        <p>Summits are high-level gatherings bringing together executives, business leaders, institutional representatives, investors, innovators, and strategic stakeholders to explore major economic, technological, business, and ecosystem opportunities.</p>
+      </div>
+      <div class="event-cell tilt" id="award-ceremonies">
+        <div class="event-media"><img src="images/program-award-ceremony.jpg" alt="The Zoward Innovation and Impact Excellence Award, a crystal trophy with a blue facet" style="object-position:center 4%" loading="lazy" width="1440" height="960"></div>
+        <span class="registry-num">N°02</span>
+        <h3>Award Ceremonies</h3>
+        <p>Flagship recognition events celebrating innovators, institutions, and investors demonstrating meaningful innovation, excellence, and measurable impact.</p>
+      </div>
+      <div class="event-cell tilt" id="other-programs">
+        <div class="event-media"><img src="images/program-other-programs.jpg" alt="Professionals exchanging business cards at a networking event" loading="lazy" width="1000" height="1000"></div>
+        <span class="registry-num">N°03</span>
+        <h3>Other Programs</h3>
+        <p>Ecosystem and collaboration programs, sponsored impact initiatives, and exhibition and participation opportunities that support cross-sector relationships, collaboration, investment, partnerships, and knowledge exchange.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZOWARD ECOSYSTEM -->
+<section id="ecosystem" class="cream-bg">
+  <div class="container">
+    <div class="section-head centered reveal">
+      <p class="eyebrow eyebrow--dark">Zoward Ecosystem</p>
+      <h2>Three constituencies, one network</h2>
+      <p>Zoward brings together three principal constituencies. The objective is to connect those creating impact with those who can support, finance, scale, partner with, or create opportunities for their work.</p>
+    </div>
+    <div class="ecosystem-grid reveal">
+      <div class="ecosystem-col" id="innovators">
+        <img class="eco-icon" src="images/icon-innovators.svg" alt="" loading="lazy" width="96" height="96">
+        <h3>Innovators</h3>
+        <p>Individuals introducing or implementing innovations that create meaningful economic or community value.</p>
+        <ul>
+          <li>Entrepreneurs</li>
+          <li>Technology innovators</li>
+          <li>Researchers</li>
+          <li>Other individuals demonstrating meaningful innovation and achievement</li>
+        </ul>
+      </div>
+      <div class="ecosystem-col" id="institutions">
+        <img class="eco-icon" src="images/icon-institutions.svg" alt="" loading="lazy" width="96" height="96">
+        <h3>Institutions</h3>
+        <p>Established entities whose products, services, or initiatives demonstrate meaningful impact.</p>
+        <ul>
+          <li>Businesses</li>
+          <li>Companies</li>
+          <li>Startups</li>
+          <li>Government institutions</li>
+          <li>Other public and private organizations</li>
+        </ul>
+      </div>
+      <div class="ecosystem-col" id="investors">
+        <img class="eco-icon" src="images/icon-investors.svg" alt="" loading="lazy" width="96" height="96">
+        <h3>Investors</h3>
+        <p>Individuals and entities providing capital to support businesses, innovation, and economic development.</p>
+        <ul>
+          <li>Individual investors</li>
+          <li>Investing entities</li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center reveal" style="margin-top:36px;">
+      <a href="partnerships.html" class="btn btn-outline-navy">Partnership Opportunities</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATION -->
+<section id="differentiation">
+  <div class="container diff-callout reveal">
+    <p class="eyebrow eyebrow--dark" style="justify-content:center;">Differentiation</p>
+    <p class="lead">Zoward is not simply an awards company or events business. Its differentiation lies in connecting credible impact recognition with strategic opportunity. Rather than treating recognition as an isolated achievement, Zoward seeks to make it an entry point into a wider ecosystem of visibility, discovery, relationships, investment, partnerships, and collaboration.</p>
+    <figure class="bridgefig">
+      <div class="bridgefig-stage">
+        <p class="bridgefig-bank">Work that already exists</p>
+        <p class="bridgefig-span">
+          <span class="bridgefig-deck" aria-hidden="true"></span>
+          <span class="bridgefig-label">Recognition</span>
+        </p>
+        <p class="bridgefig-bank">People searching for it</p>
+      </div>
+    </figure>
+
+    <p class="diff-line">Recognition is not the destination. <span>Recognition is the bridge.</span></p>
+  </div>
+</section>
+
+<!-- LONG-TERM AMBITION -->
+<section id="ambition" class="cream-bg">
+  <canvas class="section-art" id="ambition-art" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="section-head centered reveal">
+      <p class="eyebrow eyebrow--dark">Long-Term Ambition</p>
+      <h2>A trusted impact credibility ecosystem</h2>
+      <p>Zoward's long-term ambition is to evolve into a trusted impact credibility and intelligence ecosystem where meaningful achievements can be identified, recognized, understood, discovered, and connected to relevant people, institutions, capital, and opportunities.</p>
+    </div>
+    <p class="ambition-lead reveal">Ultimately, Zoward seeks to make it easier to establish:</p>
+    <div class="ambition-grid reveal">
+      <div class="ambition-item"><span>01</span>Who is creating meaningful impact?</div>
+      <div class="ambition-item"><span>02</span>What are they innovating or achieving?</div>
+      <div class="ambition-item"><span>03</span>What economic and community value are they creating?</div>
+      <div class="ambition-item"><span>04</span>What evidence demonstrates their impact?</div>
+      <div class="ambition-item"><span>05</span>Who can support it?</div>
+      <div class="ambition-item"><span>06</span>What opportunities can emerge when the right people, capital, institutions, and innovations are connected?</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING STATEMENT -->
+<section class="quote-section has-video has-video--dark">
+  <video class="section-video" id="closing-video" poster="images/closing-bg.jpg"
+         muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source src="media/closing-bg.mp4" type="video/mp4">
+  </video>
+  <div class="section-video-scrim" aria-hidden="true"></div>
+  <p class="quote-title">Excellence is the Standard. Impact is the Proof.</p>
+  <div class="gold-rule"></div>
+  <blockquote>Where Impact Becomes Credible and Visible.</blockquote>
+</section>
+
+<!-- PARTNERSHIP CTA -->
+<section class="cta-band" id="partner">
+  <p class="eyebrow eyebrow--dark" style="justify-content:center;">Partnership Opportunities</p>
+  <h2>Engage as a corporate, government, or institutional partner</h2>
+  <p>Zoward works with corporate sponsors, government partners, and institutional stakeholders to expand recognition, visibility, and impact across industries.</p>
+  <a href="partnerships.html" class="btn btn-outline-navy">Explore Partnership Opportunities</a>
+  <div class="partner-chip-row">
+    <span class="partner-chip">Corporate Sponsorships</span>
+    <span class="partner-chip">Category Naming Rights</span>
+    <span class="partner-chip">Conference &amp; Summit Sponsorships</span>
+    <span class="partner-chip">Media Partnerships</span>
+    <span class="partner-chip">Ecosystem &amp; Collaboration Programs</span>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container">
+    <p class="footer-motto">Excellence is the Standard. Impact is the Proof.</p>
+    <div class="footer-grid">
+      <div>
+        <img src="images/zoward-logo-light.png" alt="Zoward" style="height:32px;width:auto;margin-bottom:14px;" width="254" height="155" loading="lazy">
+        <p style="max-width:260px;">Cross-Sector Impact Recognition Platform</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul id="footer-explore">
+          <li><a href="founders.html">Meet the Team</a></li>
+          <li><a href="partners.html">Our Partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get Involved</h4>
+        <ul id="footer-involved">
+          <li><a href="partnerships.html">Become a Sponsor</a></li>
+          <li><a href="partnerships.html">Become a Partner</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <ul id="footer-social">
+          <li data-social-fallback><a href="#">LinkedIn</a></li>
+          <li data-social-fallback><a href="#">Instagram</a></li>
+          <li><a href="mailto:info@zoward.org">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Zoward. All rights reserved.</span>
+      <span id="footer-legal" style="display:flex;gap:20px;flex-wrap:wrap;"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- site search: indexes this page's own content, no external results ----
+  (function(){
+    // The data files this index draws on are loaded at the end of the body,
+    // so it is assembled on DOMContentLoaded rather than here. Built inline it
+    // saw none of them and silently fell back to a short hardcoded list.
+    var searchIndex = [];
+
+    function norm(s){ return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+    function buildSearchIndex(){
+      // Shown under each result so a visitor knows which page it will take them to.
+      var ZOWARD_PAGE_NAMES = {
+        'index.html': 'Home', 'guidelines.html': 'Recognition Guidelines',
+        'registration.html': 'Nominate / Apply', 'recipients.html': 'Award Recipients',
+        'news.html': 'News & Updates', 'founders.html': 'Meet the Team',
+        'partners.html': 'Our Partners', 'partnerships.html': 'Partnerships',
+        'ecosystem.html': 'Ecosystem'
+      };
+
+      // ---- every section of every public page, generated by build-live.py ----
+      // Replaces a hand-written keyword list that could only find what somebody
+      // had remembered to type into it. Each record carries the section's whole
+      // visible text, so anything on a public page is findable.
+      var staticIndex = [];
+      if (typeof ZOWARD_SEARCH_INDEX !== 'undefined') {
+        staticIndex = ZOWARD_SEARCH_INDEX.map(function(r){
+          var onThisPage = r.p === 'index.html';
+          return {
+            title: r.t,
+            meta: ZOWARD_PAGE_NAMES[r.p] || r.p.replace('.html', ''),
+            // a section on this page scrolls; anywhere else is a link
+            anchor: (onThisPage && r.a) ? ('#' + r.a) : null,
+            url: onThisPage ? null : (r.p + (r.a ? '#' + r.a : '')),
+            keywords: r.x,
+            fr: r.f || ''
+          };
+        });
+      }
+
+      // ---- pull in live founders (reflects admin edits/adds/deletes) ----
+      var founderEntries = [];
+      try {
+        var rawFounders = localStorage.getItem('zoward_founders');
+        var founderList = rawFounders ? JSON.parse(rawFounders) : (typeof ZOWARD_DEFAULT_FOUNDERS !== 'undefined' ? ZOWARD_DEFAULT_FOUNDERS : []);
+        founderList.forEach(function(person){
+          founderEntries.push({
+            title: person.name,
+            meta: person.title || 'Team Member',
+            url: 'founders.html',
+            keywords: [person.name, person.title, person.blurb].filter(Boolean).join(' ').toLowerCase()
+          });
+        });
+      } catch(e) { /* storage unavailable, skip dynamic founders */ }
+
+      // ---- pull in live news posts (reflects admin-created/edited/deleted posts) ----
+      var newsEntries = [];
+      try {
+        var rawPosts = localStorage.getItem('zoward_news_posts');
+        var postList = rawPosts ? JSON.parse(rawPosts) : (typeof ZOWARD_DEFAULT_POSTS !== 'undefined' ? ZOWARD_DEFAULT_POSTS : []);
+        postList.forEach(function(post){
+          if(post.status !== 'Published') return;
+          newsEntries.push({
+            title: post.title,
+            meta: post.category || 'News & Updates',
+            url: 'news.html?post=' + post.id,
+            keywords: [post.title, post.category, post.excerpt, post.content].filter(Boolean).join(' ').toLowerCase()
+          });
+        });
+      } catch(e) { /* storage unavailable, skip dynamic posts */ }
+
+      // fallback if nothing loaded dynamically (storage unavailable and no globals present)
+      if(founderEntries.length === 0){
+        founderEntries = [
+          { title: 'Gentil Stroblanris', meta: 'Founder & CEO', url: 'founders.html', keywords: 'gentil stroblanris founder ceo' },
+          { title: 'Audrey Zagabe', meta: 'COO', url: 'founders.html', keywords: 'audrey zagabe coo operations' },
+          { title: 'Isaac Cibembe', meta: 'CSO', url: 'founders.html', keywords: 'isaac cibembe cso strategy creative brand' },
+          { title: 'Karen Basikani', meta: 'CFO', url: 'founders.html', keywords: 'karen basikani cfo financial' },
+          { title: 'Richard Bengantundu', meta: 'CMO', url: 'founders.html', keywords: 'richard bengantundu cmo marketing' }
+        ];
+      }
+      if(newsEntries.length === 0){
+        newsEntries = [
+          { title: 'Zoward opens nominations for 2026', meta: 'Announcements', url: 'news.html', keywords: 'nominations 2026 award ceremony applications' },
+          { title: 'Inside Organizational & Institutional Impact', meta: 'Impact Stories', url: 'news.html', keywords: 'executive institutional register evaluated' }
+        ];
+      }
+
+      // ---- pages the admin added, which the generated index cannot know about ----
+      var customPageEntries = [];
+      try {
+        var rawPages = localStorage.getItem('zoward_custom_pages');
+        var pageList = rawPages ? JSON.parse(rawPages)
+                     : (typeof ZOWARD_DEFAULT_PAGES !== 'undefined' ? ZOWARD_DEFAULT_PAGES : []);
+        (pageList || []).forEach(function(pg){
+          if(pg.status && pg.status !== 'Published') return;
+          customPageEntries.push({
+            title: pg.title,
+            meta: 'Page',
+            url: 'page.html?slug=' + encodeURIComponent(pg.slug || ''),
+            keywords: [pg.title, pg.summary, pg.content].filter(Boolean).join(' '),
+            fr: ''
+          });
+        });
+      } catch(e) { /* storage unavailable */ }
+
+      // ---- partners, so a visitor can find one by name ----
+      var partnerEntries = [];
+      try {
+        var rawPartners = localStorage.getItem('zoward_partners');
+        var partnerList = rawPartners ? JSON.parse(rawPartners)
+                        : (typeof ZOWARD_DEFAULT_PARTNERS !== 'undefined' ? ZOWARD_DEFAULT_PARTNERS : []);
+        (partnerList || []).forEach(function(pt){
+          partnerEntries.push({
+            title: pt.name,
+            meta: pt.tier || 'Partner',
+            url: 'partners.html',
+            keywords: [pt.name, pt.tier, pt.blurb, pt.description].filter(Boolean).join(' '),
+            fr: ''
+          });
+        });
+      } catch(e) { /* storage unavailable */ }
+
+      searchIndex = staticIndex.concat(founderEntries, newsEntries, customPageEntries, partnerEntries);
+
+      // Built once. Doing it per keystroke over the whole site's text is wasteful
+      // on the phones most of this audience is on.
+      searchIndex.forEach(function(item){
+        var fr = item.fr || (window.ZI18N ? (ZI18N.fr(item.title) + ' ' + ZI18N.fr(item.meta || '')) : '');
+        item._head = norm(item.title + ' ' + (item.meta || ''));
+        item._all = norm(item.title + ' ' + (item.meta || '') + ' ' + (item.keywords || '') + ' ' + fr);
+      });
+    }
+
+    if(document.readyState === "loading"){
+      document.addEventListener("DOMContentLoaded", buildSearchIndex);
+    } else {
+      buildSearchIndex();
+    }
+    var input = document.getElementById('site-search-input');
+    var resultsBox = document.getElementById('search-results');
+    var activeIndex = -1;
+    var currentMatches = [];
+
+    function esc(t){
+      return String(t == null ? '' : t)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // The words around the first match, so a result found in the body of a page
+    // shows why it matched rather than just a heading the visitor did not type.
+    function snippetFor(item, terms){
+      if(!terms.length){ return ''; }
+      // A French query matches the translated text, so quoting the English
+      // around it would show words the visitor never typed.
+      var body = item.keywords || '', hay = norm(body), at = -1, i;
+      for(i = 0; i < terms.length && at === -1; i++){ at = hay.indexOf(terms[i]); }
+      if(at === -1 && item.fr){
+        body = item.fr; hay = norm(body);
+        for(i = 0; i < terms.length && at === -1; i++){ at = hay.indexOf(terms[i]); }
+      }
+      if(at === -1 || !body){ return ''; }
+      var from = Math.max(0, at - 60), to = Math.min(body.length, at + 110);
+      if(from > 0){ from = body.indexOf(' ', from) + 1 || from; }
+      var cut = body.slice(from, to).trim();
+      return (from > 0 ? '\u2026' : '') + cut + (to < body.length ? '\u2026' : '');
+    }
+
+    function renderResults(matches, query, terms){
+      resultsBox.innerHTML = '';
+      if(matches.length === 0){
+        resultsBox.innerHTML = '<div class="search-no-results">No results for "' + esc(query) + '"</div>';
+        resultsBox.classList.add('is-open');
+        return;
+      }
+      matches.slice(0, 10).forEach(function(item){
+        var el = document.createElement('div');
+        el.className = 'search-result-item';
+        var snip = snippetFor(item, terms || []);
+        el.innerHTML = '<div class="search-result-title">' + esc(item.title) + '</div>' +
+                       '<div class="search-result-meta">' + esc(item.meta) + '</div>' +
+                       (snip ? '<div class="search-result-snippet">' + esc(snip) + '</div>' : '');
+        el.addEventListener('click', function(){ goToResult(item); });
+        resultsBox.appendChild(el);
+      });
+      resultsBox.classList.add('is-open');
+    }
+
+    function goToResult(item){
+      resultsBox.classList.remove('is-open');
+      input.value = '';
+      if(item.url){
+        window.location.href = item.url;
+      } else if(item.anchor){
+        // only a real #id is a selector here; anything else is treated as a link
+        if(item.anchor.charAt(0) !== '#'){ window.location.href = item.anchor; return; }
+        var target = document.querySelector(item.anchor);
+        if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    }
+
+    input.addEventListener('input', function(){
+      var query = norm(input.value.trim());
+      activeIndex = -1;
+      if(query.length === 0){
+        resultsBox.classList.remove('is-open');
+        resultsBox.innerHTML = '';
+        currentMatches = [];
+        return;
+      }
+      // Every word has to appear somewhere, and a hit in the heading outranks
+      // one buried in the body. A single substring test would miss "criteria
+      // evidence" unless those two words sat next to each other on the page.
+      var terms = query.split(/\s+/).filter(Boolean);
+      currentMatches = searchIndex.map(function(item){
+        var score = 0;
+        for(var i = 0; i < terms.length; i++){
+          var t = terms[i];
+          if(item._all.indexOf(t) === -1){ return null; }
+          if(item._head.indexOf(t) === 0){ score += 6; }
+          else if(item._head.indexOf(t) > -1){ score += 4; }
+          else { score += 1; }
+        }
+        return { item: item, score: score };
+      }).filter(Boolean).sort(function(a, b){
+        return b.score - a.score || a.item.title.length - b.item.title.length;
+      }).map(function(x){ return x.item; });
+
+      // "nomination steps" finds nothing if no one section uses both words.
+      // Rather than a dead end, fall back to the records that match the most
+      // of them, so the visitor still lands somewhere relevant.
+      if(currentMatches.length === 0 && terms.length > 1){
+        currentMatches = searchIndex.map(function(item){
+          var hits = 0, best = 0;
+          for(var i = 0; i < terms.length; i++){
+            if(item._all.indexOf(terms[i]) > -1){
+              hits++;
+              best += item._head.indexOf(terms[i]) > -1 ? 4 : 1;
+            }
+          }
+          return hits ? { item: item, score: hits * 100 + best } : null;
+        }).filter(Boolean).sort(function(a, b){
+          return b.score - a.score;
+        }).map(function(x){ return x.item; });
+      }
+      renderResults(currentMatches, input.value.trim(), terms);
+    });
+
+    input.addEventListener('keydown', function(e){
+      var items = resultsBox.querySelectorAll('.search-result-item');
+      if(e.key === 'ArrowDown'){
+        e.preventDefault();
+        activeIndex = Math.min(activeIndex + 1, items.length - 1);
+        items.forEach(function(el, i){ el.classList.toggle('is-active', i === activeIndex); });
+      } else if(e.key === 'ArrowUp'){
+        e.preventDefault();
+        activeIndex = Math.max(activeIndex - 1, 0);
+        items.forEach(function(el, i){ el.classList.toggle('is-active', i === activeIndex); });
+      } else if(e.key === 'Enter'){
+        e.preventDefault();
+        if(currentMatches.length > 0){
+          var pick = activeIndex > -1 ? currentMatches[activeIndex] : currentMatches[0];
+          goToResult(pick);
+        }
+      } else if(e.key === 'Escape'){
+        resultsBox.classList.remove('is-open');
+        input.blur();
+      }
+    });
+
+    document.addEventListener('click', function(e){
+      if(!input.contains(e.target) && !resultsBox.contains(e.target)){
+        resultsBox.classList.remove('is-open');
+      }
+    });
+  })();
+
+  // ---- Three.js hero background: rotating wireframe + floating particles ----
+  (function(){
+    // Drifting network behind the About section. Nodes connect when they come close,
+    // which is the shape of what Zoward does: impact joined to the people who can
+    // advance it. Written here rather than pulled from anywhere, so it is Zoward's own.
+    Array.prototype.forEach.call(document.querySelectorAll('.section-art'), function(cv){
+      if(!cv.getContext) return;
+      var ctx = cv.getContext('2d');
+      var host = cv.parentElement;
+
+      // colours come from the markup so the same sketch works on cream or navy
+      var NAVY = cv.dataset.ink || '36,28,111';
+      var GOLD = cv.dataset.accent || '201,168,76';
+      var onDark = NAVY === '255,255,255';
+      var LINK = 150;                     // px within which two nodes draw a thread
+      var nodes = [], raf = null, w = 0, h = 0, dpr = 1;
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function build(){
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = host.clientWidth; h = host.clientHeight;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        cv.style.width = w + 'px'; cv.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // density by area, capped so a wide monitor does not melt a laptop fan
+        var count = Math.max(14, Math.min(46, Math.round((w * h) / 26000)));
+        nodes = [];
+        for(var i = 0; i < count; i++){
+          nodes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: (Math.random() - 0.5) * 0.14,
+            r: Math.random() < 0.18 ? 2.6 : 1.5,
+            gold: Math.random() < 0.18
+          });
+        }
+      }
+
+      function draw(){
+        ctx.clearRect(0, 0, w, h);
+
+        for(var i = 0; i < nodes.length; i++){
+          for(var j = i + 1; j < nodes.length; j++){
+            var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if(d > LINK) continue;
+            var fade = (1 - d / LINK) * (onDark ? 0.13 : 0.16);  // faint: text stays dominant
+            ctx.strokeStyle = 'rgba(' + NAVY + ',' + fade.toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+
+        nodes.forEach(function(n){
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.gold ? 'rgba(' + GOLD + ',.55)' : 'rgba(' + NAVY + ',' + (onDark ? '.3' : '.22') + ')';
+          ctx.fill();
+        });
+      }
+
+      function step(){
+        nodes.forEach(function(n){
+          n.x += n.vx; n.y += n.vy;
+          if(n.x < -20) n.x = w + 20; else if(n.x > w + 20) n.x = -20;
+          if(n.y < -20) n.y = h + 20; else if(n.y > h + 20) n.y = -20;
+        });
+        draw();
+        raf = requestAnimationFrame(step);
+      }
+
+      function start(){ if(!raf && !(reduce && reduce.matches)) raf = requestAnimationFrame(step); }
+      function stop(){ if(raf){ cancelAnimationFrame(raf); raf = null; } }
+
+      build();
+      draw();                                   // a still frame is the reduced-motion version
+
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){
+          es.forEach(function(e){ e.isIntersecting ? start() : stop(); });
+        }, { rootMargin: '120px' }).observe(cv);
+      } else {
+        start();
+      }
+
+      var t;
+      window.addEventListener('resize', function(){
+        clearTimeout(t);
+        t = setTimeout(function(){ build(); draw(); }, 180);
+      });
+    });
+
+    (function(){
+      var vids = document.querySelectorAll('.section-video');
+      if(!vids.length || !('IntersectionObserver' in window)) return;
+
+      var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(mq && mq.matches) return;                       // poster only
+
+      var c = navigator.connection;
+      if(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+
+      // Decoding video that nobody is looking at costs battery, so it runs
+      // only while the band is on screen.
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          var el = e.target;
+          if(e.isIntersecting){
+            if(el.preload !== 'auto'){ el.preload = 'auto'; el.load(); }
+            var p = el.play();
+            if(p && p.catch) p.catch(function(){});       // autoplay refused: poster stays
+          } else {
+            el.pause();
+          }
+        });
+      }, { rootMargin: '200px' });
+      Array.prototype.forEach.call(vids, function(el){ io.observe(el); });
+    })();
+
+  // ---- hero backdrop ----
+  // Two slowly turning wireframe solids over a drifting point field, drawn with plain
+  // canvas 2D. This replaced a full Three.js build loaded from a CDN: the library was
+  // several hundred kilobytes for one decorative shape, and when the CDN was slow or
+  // blocked the hero rendered empty with no fallback.
+  (function(){
+    var canvas = document.getElementById('hero-canvas');
+    var hero = document.querySelector('.hero');
+    if(!canvas || !hero || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+
+    var GOLD = '201,168,76', GOLD_LIGHT = '228,206,138';
+    var W = 0, H = 0, focal = 0, raf = null, t0 = Date.now();
+    var mouseX = 0, mouseY = 0, camX = 0, camY = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* An icosahedron from the golden ratio, optionally subdivided onto its
+       circumscribed sphere — the same construction Three.js uses. */
+    function icosahedron(radius, detail){
+      var t = (1 + Math.sqrt(5)) / 2;
+      var v = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],
+               [0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],
+               [t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+      var f = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
+               [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+               [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
+               [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+
+      for(var d = 0; d < detail; d++){
+        var nf = [], mid = {};
+        function midpoint(a, b){
+          var key = Math.min(a,b) + '_' + Math.max(a,b);
+          if(mid[key] !== undefined) return mid[key];
+          var p = [(v[a][0]+v[b][0])/2, (v[a][1]+v[b][1])/2, (v[a][2]+v[b][2])/2];
+          v.push(p); mid[key] = v.length - 1;
+          return mid[key];
+        }
+        for(var i = 0; i < f.length; i++){
+          var a = f[i][0], b = f[i][1], c = f[i][2];
+          var ab = midpoint(a,b), bc = midpoint(b,c), ca = midpoint(c,a);
+          nf.push([a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca]);
+        }
+        f = nf;
+      }
+
+      // push every vertex onto the sphere so the solid stays regular
+      var pts = v.map(function(p){
+        var L = Math.sqrt(p[0]*p[0] + p[1]*p[1] + p[2]*p[2]) || 1;
+        return [p[0]/L*radius, p[1]/L*radius, p[2]/L*radius];
+      });
+
+      var seen = {}, edges = [];
+      f.forEach(function(tri){
+        [[tri[0],tri[1]],[tri[1],tri[2]],[tri[2],tri[0]]].forEach(function(e){
+          var k = Math.min(e[0],e[1]) + '_' + Math.max(e[0],e[1]);
+          if(!seen[k]){ seen[k] = 1; edges.push(e); }
+        });
+      });
+      return { pts: pts, edges: edges };
+    }
+
+    var shapes = [
+      { geo: icosahedron(5.5, 1), at: [9, 3, -6],   colour: GOLD,  alpha: 0.22, sx: 0.08,  sy: 0.12 },
+      { geo: icosahedron(3.2, 0), at: [-11, -4, -4], colour: '255,255,255', alpha: 0.12, sx: -0.06, sy: 0.09 }
+    ];
+
+    var dots = [];
+    for(var i = 0; i < 160; i++){
+      dots.push([(Math.random()-0.5)*46, (Math.random()-0.5)*26, (Math.random()-0.5)*20 - 4]);
+    }
+
+    function size(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+      canvas.style.width = W+'px'; canvas.style.height = H+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      focal = (H/2) / Math.tan(50*Math.PI/180/2);   // 50deg vertical field of view
+    }
+
+    function project(p){
+      var depth = 26 - p[2] - 0;                    // camera sits at z = 26
+      if(depth < 0.1) return null;
+      return [ W/2 + focal*(p[0]-camX)/depth, H/2 - focal*(p[1]-camY)/depth ];
+    }
+
+    function spin(p, rx, ry){
+      var cy = Math.cos(ry), sy = Math.sin(ry);
+      var x = p[0]*cy + p[2]*sy, z = -p[0]*sy + p[2]*cy;
+      var cx = Math.cos(rx), sx = Math.sin(rx);
+      return [x, p[1]*cx - z*sx, p[1]*sx + z*cx];
+    }
+
+    function draw(){
+      var t = (Date.now() - t0) / 1000;
+      ctx.clearRect(0,0,W,H);
+
+      var spinDots = t * 0.015;
+      ctx.fillStyle = 'rgba(' + GOLD_LIGHT + ',.55)';
+      for(var i = 0; i < dots.length; i++){
+        var d = spin(dots[i], 0, spinDots);
+        var s = project(d);
+        if(!s) continue;
+        var r = Math.max(0.6, focal * 0.08 / (26 - d[2]));
+        ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, Math.PI*2); ctx.fill();
+      }
+
+      shapes.forEach(function(sh){
+        ctx.strokeStyle = 'rgba(' + sh.colour + ',' + sh.alpha + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        var rot = sh.geo.pts.map(function(p){
+          var q = spin(p, t*sh.sx, t*sh.sy);
+          return [q[0]+sh.at[0], q[1]+sh.at[1], q[2]+sh.at[2]];
+        });
+        sh.geo.edges.forEach(function(e){
+          var a = project(rot[e[0]]), b = project(rot[e[1]]);
+          if(!a || !b) return;
+          ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+        });
+        ctx.stroke();
+      });
+    }
+
+    function frame(){
+      camX += (mouseX*3 - camX) * 0.03;
+      camY += (-mouseY*2 - camY) * 0.03;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function start(){ if(!raf && !(reduce && reduce.matches)) raf = requestAnimationFrame(frame); }
+    function stop(){ if(raf){ cancelAnimationFrame(raf); raf = null; } }
+
+    hero.addEventListener('mousemove', function(e){
+      var r = hero.getBoundingClientRect();
+      mouseX = (e.clientX - r.left)/r.width - 0.5;
+      mouseY = (e.clientY - r.top)/r.height - 0.5;
+    });
+
+    size(); draw();                                  // the still frame is also the reduced-motion view
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ e.isIntersecting ? start() : stop(); });
+      }, { rootMargin: '100px' }).observe(canvas);
+    } else { start(); }
+
+    var rt;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt); rt = setTimeout(function(){ size(); draw(); }, 150);
+    });
+  })();
+  })();
+
+  // ---- 3D tilt on hover for cards/rows ----
+  (function(){
+    var tiltEls = document.querySelectorAll('.tilt');
+    tiltEls.forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var rect = el.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        var rotX = (py * -6).toFixed(2);
+        var rotY = (px * 6).toFixed(2);
+        el.style.transform = 'perspective(800px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-2px)';
+      });
+      el.addEventListener('mouseleave', function(){
+        el.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0)';
+      });
+    });
+  })();
+</script>
+
+<script>
+  // mobile burger just toggles nav visibility inline for preview purposes
+  (function(){
+    var burger = document.querySelector('.burger');
+    var header = document.querySelector('header');
+    var nav    = header && header.querySelector('.pill-nav');
+    if(!burger || !nav) return;
+
+    if(!nav.id) nav.id = 'primary-nav';
+    burger.setAttribute('aria-controls', nav.id);
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+
+    function measure(){
+      header.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+    function openNav(){
+      measure();
+      header.classList.add('nav-open');
+      document.body.classList.add('nav-open');
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Close menu');
+    }
+    function closeNav(){
+      header.classList.remove('nav-open');
+      document.body.classList.remove('nav-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Open menu');
+    }
+
+    burger.addEventListener('click', function(){
+      header.classList.contains('nav-open') ? closeNav() : openNav();
+    });
+    // tapping any destination closes the sheet, including a same-page anchor
+    nav.addEventListener('click', function(e){ if(e.target.closest('a')) closeNav(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 880) closeNav();
+      else if(header.classList.contains('nav-open')) measure();
+    });
+  })();
+
+  // scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  els.forEach(function(el){ obs.observe(el); });
+
+
+  // ---- nav pill scroll-spy (highlights the main item whose sections are in view) ----
+  (function(){
+    var navLinks = document.querySelectorAll('.pill-nav .nav-link[data-targets]');
+    if(!navLinks.length || !('IntersectionObserver' in window)) return;
+
+    var owner = {};
+    navLinks.forEach(function(link){
+      link.dataset.targets.split(' ').forEach(function(id){ owner[id] = link; });
+    });
+
+    function setActive(link){
+      navLinks.forEach(function(l){ l.classList.toggle('active', l === link); });
+    }
+
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting && owner[entry.target.id]){ setActive(owner[entry.target.id]); }
+      });
+    }, {rootMargin:'-40% 0px -50% 0px', threshold:0});
+
+    Object.keys(owner).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ spy.observe(el); }
+    });
+  })();
+</script>
+
+<script src="cms.js"></script>
+<script src="search-index.js"></script>
+<script src="founders-data.js"></script>
+<script src="posts-data.js"></script>
+<script src="partners-data.js"></script>
+<script src="i18n.js"></script>
+<script src="social-data.js"></script>
+<script src="pages-data.js"></script>
+<script src="assistant-data.js"></script>
+<script src="assistant.js"></script>
+<script src="site-config.js"></script>
+<script src="analytics.js"></script>
+<script src="pwa.js"></script>
+<script src="backgrounds-data.js"></script>
+</body>
+</html>

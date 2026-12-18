@@ -1,0 +1,11 @@
+{
+  "appId": "org.zoward.app",
+  "appName": "Zoward",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,132 @@
+/* Zoward - design tokens.
+   Brand colours, type and surfaces for every page. Change a value here and it
+   changes across the site; before this file each page carried its own copy and
+   they had already drifted apart (the homepage header was rgba(...,.95) while
+   every other page used .92). Page-specific CSS still lives in each page's own
+   <style> block, which loads after this file and so continues to win. */
+
+:root{
+    --navy:#241C6F;
+    --navy-dark:#161049;
+    --gold:#C9A84C;
+    --gold-light:#E4CE8A;
+    --cream:#F7F4EC;
+    --ink:#1B1830;
+    --gray:#6E6B80;
+    --line:#E7E2D3;
+    --bg:#FFFFFF;
+    --surface:#FFFFFF;
+    --header-bg:rgba(255,255,255,.92);
+    --hex-ghost:rgba(36,28,111,.05);
+    --font-head:'Public Sans',Arial,sans-serif;--font-display:'Source Serif 4',Georgia,serif;
+    --font-body:'Public Sans',Arial,sans-serif;
+  }
+
+html[data-theme="dark"]{
+    --cream:#161233;
+    --ink:#EDEBFA;
+    --gray:#A9A5C9;
+    --line:#332C6B;
+    --bg:#0F0D28;
+    --surface:#1B1745;
+    --header-bg:rgba(15,13,40,.9);
+    --hex-ghost:rgba(255,255,255,.06);
+  }
+
+
+/* Lets a keyboard or screen-reader user jump past the logo, six nav items and
+   their dropdowns. Off-screen until focused, then it appears at the top left. */
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:1000;
+  background:var(--navy,#241C6F);color:#FFFFFF;
+  padding:13px 20px;border-radius:0 0 6px 0;text-decoration:none;
+  font-family:var(--font-head,'Public Sans',Arial,sans-serif);font-weight:700;font-size:14px;
+}
+.skip-link:focus{left:0;outline:3px solid var(--gold,#C9A84C);outline-offset:2px;}
+
+/* ---------------------------------------------------------------------------
+   Section backdrops (the video behind a band, added by hand or from the admin)
+
+   This lives here, once, because it used to be copied into every page's own
+   <style>. The copies drifted: index carried the light treatment and the dark
+   variant, while six other pages carried only a dark treatment used as the
+   default. A backdrop added from the admin therefore looked different depending
+   on which page it landed on, and on a light section it came out unreadable.
+   One copy, and the markup says which treatment it wants with has-video--dark.
+   --------------------------------------------------------------------------- */
+.has-video{position:relative;overflow:hidden;isolation:isolate;}
+  .section-video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    z-index:0;pointer-events:none;
+    /* The footage is cyan light on black, and About is a cream section. Inverting it
+       turns the black ground pale and the streaks warm, so it reads as light falling
+       across paper rather than a dark video dropped onto a light page. */
+    filter:invert(1) hue-rotate(186deg) saturate(.45) brightness(1.03) contrast(.9);
+    opacity:.45;
+  }
+  /* Holds the backdrop pale enough for navy headings and grey body text, which
+     otherwise lose contrast as the footage brightens frame to frame. */
+  .section-video-scrim{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 54% 66% at 50% 50%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.55) 100%),
+      linear-gradient(180deg, rgba(247,244,236,.6), rgba(247,244,236,.75));
+  }
+  /* A pale clip on the navy closing band: no inversion needed, just cooled onto
+     Zoward's indigo and held back so the two brand lines stay the brightest thing. */
+  .has-video--dark .section-video{
+    filter:hue-rotate(28deg) saturate(.6) brightness(.95) contrast(1.05);
+    opacity:.9;
+  }
+  .has-video--dark .section-video-scrim{
+    background:
+      radial-gradient(ellipse 58% 72% at 50% 50%, rgba(22,16,73,.5) 0%, rgba(22,16,73,.74) 100%),
+      linear-gradient(180deg, rgba(22,16,73,.36), rgba(22,16,73,.54));
+  }
+  /* this band has no .container: its own children are the content */
+  .quote-section.has-video > :not(.section-video):not(.section-video-scrim){
+    position:relative;z-index:2;
+  }
+  .has-video > .container{position:relative;z-index:2;}
+  @media (prefers-reduced-motion: reduce){
+    .section-video{display:none;}
+  }
+  /* Any other child of a band sits above the backdrop too. z-index does nothing to
+     a statically positioned element, so position comes with it or the scrim paints
+     over the text: that is what hid the banner headings on six pages. A canvas is
+     excluded because it is a backdrop layer the stylesheet has already placed, and
+     forcing it to relative drops it into the flow and pushes the content down. */
+  .has-video > :not(.section-video):not(.section-video-scrim):not(canvas){
+    position:relative;z-index:2;
+  }
+
+/* ---- app shell: offline, update and install messages (pwa.js) ---- */
+.pwa-bar{
+  position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);
+  z-index:9999;display:flex;align-items:center;gap:12px;
+  max-width:min(560px,calc(100vw - 32px));
+  padding:12px 14px 12px 18px;border-radius:14px;
+  background:var(--navy,#241C6F);color:#fff;
+  font-family:var(--font-head,system-ui),sans-serif;font-size:14px;line-height:1.4;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  transition:transform .32s cubic-bezier(.2,.8,.3,1);
+}
+.pwa-bar.is-open{transform:translate(-50%,0);}
+.pwa-bar-text{flex:1 1 auto;}
+.pwa-bar-action{
+  flex:0 0 auto;border:0;cursor:pointer;
+  padding:8px 14px;min-height:36px;border-radius:9px;
+  background:var(--gold,#C9A84C);color:var(--navy,#241C6F);
+  font:inherit;font-weight:700;
+}
+.pwa-bar-action:hover{filter:brightness(1.07);}
+.pwa-bar-close{
+  flex:0 0 auto;border:0;cursor:pointer;background:transparent;color:#fff;
+  width:32px;height:32px;border-radius:8px;font-size:20px;line-height:1;opacity:.75;
+}
+.pwa-bar-close:hover{opacity:1;background:rgba(255,255,255,.12);}
+@media (prefers-reduced-motion:reduce){ .pwa-bar{transition:none;} }
+@media (max-width:420px){
+  .pwa-bar{left:16px;right:16px;transform:translateY(160%);max-width:none;}
+  .pwa-bar.is-open{transform:translateY(0);}
+}

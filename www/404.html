@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found &mdash; Zoward</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  :root{--navy:#241C6F;--navy-dark:#161049;--gold:#C9A84C;--cream:#F7F4EC;}
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);
+    color:#fff;font-family:'Public Sans',Arial,Helvetica,sans-serif;text-align:center;padding:32px;
+  }
+  .wrap{max-width:540px;}
+  .code{font-family:'Source Serif 4',Georgia,serif;font-size:84px;line-height:1;color:var(--gold);margin:0;}
+  h1{font-family:'Source Serif 4',Georgia,serif;font-size:30px;font-weight:600;margin:18px 0 14px;}
+  p{font-size:16px;line-height:1.65;color:#CDC8EA;margin:0 0 30px;}
+  .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  a.btn{
+    display:inline-flex;align-items:center;min-height:46px;padding:12px 26px;border-radius:999px;
+    font-weight:700;font-size:14px;text-decoration:none;
+  }
+  .primary{background:var(--gold);color:var(--navy-dark);}
+  .primary:hover{background:#E4CE8A;}
+  .ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff;}
+  .ghost:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+  .rule{width:60px;height:2px;background:var(--gold);margin:0 auto 26px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="code">404</p>
+    <h1>That page isn&rsquo;t here</h1>
+    <div class="rule"></div>
+    <p>The link may be out of date, or the page may have moved. Everything else is still where you left it.</p>
+    <div class="links">
+      <a class="btn primary" href="/">Return home</a>
+      <a class="btn ghost" href="/news.html">News &amp; Updates</a>
+    </div>
+  </div>
+</body>
+</html>
