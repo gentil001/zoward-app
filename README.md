@@ -84,3 +84,29 @@ run `npx @capacitor/assets generate --android`.
 Backdrop videos stream rather than ship, same as on the web: offline they fall
 back to their still images. The registration form needs a backend to deliver
 to, so it behaves exactly as it does on the website.
+
+## Changing the app icon
+
+Replace one file: **`assets/icon.png`**, a square PNG, 1024×1024.
+
+From GitHub, with nothing installed:
+
+1. Open `assets/icon.png` in the repository.
+2. Click the pencil, or **Add file → Upload files** and drop in a replacement
+   named `icon.png`, overwriting the existing one.
+3. Commit to `main`.
+4. The build runs on its own. Download the new APK from the run's Artifacts.
+
+The build derives the rest from that one file: the full-bleed icon for older
+Android, and the two layers a modern launcher needs.
+
+Keep the artwork inside the middle two-thirds. Android crops a launcher icon to
+a circle, a squircle or a teardrop depending on the phone, and anything near the
+edge is cut off. The plate behind the icon is taken from the colour of its
+top-left pixel, so a flat border around the art gives a clean result.
+
+To change the loading screen as well, replace `assets/splash.png` (and
+`assets/splash-dark.png`), 2732×2732.
+
+Bump `versionCode` in `android/app/build.gradle` before building, or Android
+will refuse to install the new APK over the one already on the phone.

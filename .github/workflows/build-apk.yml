@@ -40,6 +40,14 @@ jobs:
       - name: Install dependencies
         run: npm ci || npm install
 
+      # Regenerates every launcher icon and splash screen from assets/icon.png
+      # and assets/splash.png. Without this the images under android/.../res
+      # stay as they were, and replacing the source art would change nothing.
+      - name: Generate icons and splash screens
+        run: |
+          node scripts/prepare-icon.mjs
+          npx @capacitor/assets generate --android
+
       - name: Copy the website into the app
         run: npx cap sync android
 
