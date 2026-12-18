@@ -33,10 +33,9 @@ jobs:
           set -eu
           SDKMGR=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
           yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
-          "$SDKMGR" "platform-tools" "platforms;android-35"
-          BT=$("$SDKMGR" --list 2>/dev/null | grep -oE 'build-tools;[0-9.]+' | sort -V | tail -1)
-          echo "Installing $BT"
-          "$SDKMGR" "$BT"
+          # Pinned, not "newest listed": the list includes preview build-tools
+          # that cannot actually be downloaded.
+          "$SDKMGR" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install dependencies
         run: npm ci || npm install
