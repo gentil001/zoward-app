@@ -10,8 +10,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@capacitor/android": "^9.2.0",
-    "@capacitor/cli": "^9.2.0",
-    "@capacitor/core": "^9.2.0"
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
   }
 }

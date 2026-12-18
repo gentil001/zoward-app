@@ -25,22 +25,8 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # The runner image already carries the Android SDK, so this only adds the
-      # platform this project targets. The setup-android action is not used: it
-      # tries to install the retired "tools" package and fails on it.
-      - name: Install Android SDK packages
-        run: |
-          set -eu
-          SDKMGR=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
-          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
-          # Capacitor 9 targets API 37, which is still a preview platform, so
-          # the stable channel does not carry it. Channel 3 is canary.
-          "$SDKMGR" "platform-tools"
-          "$SDKMGR" "platforms;android-37" \
-            || "$SDKMGR" --channel=3 "platforms;android-37"
-          BT=$("$SDKMGR" --list 2>/dev/null | grep -oE 'build-tools;[0-9.]+' | sort -V | tail -1)
-          echo "Installing $BT"
-          "$SDKMGR" "$BT"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
       - name: Install dependencies
         run: npm ci || npm install
